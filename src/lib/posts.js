@@ -171,16 +171,49 @@ function cleanMediaType(value) {
   return type;
 }
 
+const BROADCAST_HOST = /^(?:www\.)?(?:x|twitter)\.com$/i;
+
+export function officialBroadcast(value) {
+  const href = safeHttpUrl(value);
+  if (!href) return null;
+  const url = new URL(href);
+  if (!BROADCAST_HOST.test(url.hostname)) return null;
+  const match = url.pathname.match(/^\/i\/broadcasts\/([A-Za-z0-9]+)\/?$/);
+  if (!match) return null;
+  const broadcast_id = match[1];
+  return {
+    src: `https://x.com/i/broadcasts/${broadcast_id}`,
+    embed: "x-broadcast",
+    broadcast_id
+  };
+}
+
+function assertNotPlaylist(href) {
+  const host = new URL(href).hostname;
+  if (/(^|\.)pscp\.tv$/i.test(host) || /\.m3u8(?:$|\?)/i.test(href)) {
+    throw new Error(`Refusing playlist URL ${href}. An official replay uses https://x.com/i/broadcasts/<id>.`);
+  }
+}
+
 function normalizeVideos(value, statusId) {
   const list = Array.isArray(value) ? value : [];
   const videos = [];
   for (const item of list) {
     const raw = typeof item === "string" ? item : item?.src || item?.url;
-    const src = mediaReference(raw, statusId);
-    if (!src) continue;
+    const broadcast = officialBroadcast(raw);
     const poster = item && typeof item === "object" && item.poster
       ? mediaReference(item.poster, statusId)
       : "";
+    if (broadcast) {
+      if (videos.some((video) => video.src === broadcast.src)) continue;
+      const video = { ...broadcast };
+      if (poster) video.poster = poster;
+      videos.push(video);
+      continue;
+    }
+    const src = mediaReference(raw, statusId);
+    if (!src) continue;
+    if (!src.startsWith("/")) assertNotPlaylist(src);
     let type = cleanMediaType(item && typeof item === "object" ? item.type : "");
     if (!type && /\.mp4(?:$|\?)/i.test(src)) type = "video/mp4";
     if (videos.some((video) => video.src === src)) continue;
@@ -233,9 +266,11 @@ export function buildStoredPost(input) {
 }
 
 function present(stored) {
-  const posters = new Set((stored.videos || []).map((video) => video.poster).filter(Boolean));
+  const videos = stored.videos || [];
+  const posters = new Set(videos.map((video) => video.poster).filter(Boolean));
   return {
     ...stored,
+    has_x_broadcast: videos.some((video) => video.embed === "x-broadcast"),
     display_images: (stored.images || []).filter((image) => !posters.has(image)),
     page_url: `/x/${stored.status_id}/`,
     created_at_display: formatUtc(stored.created_at),

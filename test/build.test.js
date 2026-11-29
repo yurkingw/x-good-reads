@@ -156,6 +156,26 @@ test("static build matches the archive page contract", { timeout: 180_000 }, asy
   assert.match(index, /<span lang="zh-CN">杀破狼 WolfyXBT<\/span>/);
   assertNoResidualUi(path.join(root, "_site"));
   assert.doesNotMatch(videoPage, /pbs\.twimg\.com|video\.twimg\.com|twimg\.com/);
+  assert.doesNotMatch(videoPage, /twitter-broadcast|platform\.x\.com\/widgets\.js/);
+  const galaxyId = "2102835770784694385";
+  const galaxyPage = fs.readFileSync(path.join(root, "_site", "x", galaxyId, "index.html"), "utf8");
+  const galaxyOriginal = galaxyPage.slice(galaxyPage.indexOf('id="original"'), galaxyPage.indexOf('id="notice"'));
+  const broadcasts = [
+    "1AxRnZbVpjaxl",
+    "1PKqrNyvmYwGb",
+    "1YGNrbXEeazGw"
+  ];
+  assert.equal((galaxyOriginal.match(/class="twitter-broadcast"/g) || []).length, 3);
+  assert.equal((galaxyPage.match(/platform\.x\.com\/widgets\.js/g) || []).length, 1);
+  assert.doesNotMatch(galaxyOriginal, /<video\b/);
+  assert.doesNotMatch(galaxyPage, /pscp\.tv|\.m3u8|video\.twimg\.com|pbs\.twimg\.com/);
+  assert.doesNotMatch(galaxyPage, /\/media\/x\/2102835770784694385\/video\.mp4/);
+  for (const broadcastId of broadcasts) {
+    assert.match(galaxyOriginal, new RegExp(`data-broadcast-id="${broadcastId}"`));
+    assert.match(galaxyOriginal, new RegExp(`href="https://x\\.com/i/broadcasts/${broadcastId}"`));
+  }
+  assert.match(galaxyPage, /<meta property="og:image" content="https:\/\/yurkingw\.github\.io\/x-good-reads\/media\/x\/2102835770784694385\/cover\.png">/);
+  assert.match(galaxyPage, /<meta name="twitter:image" content="https:\/\/yurkingw\.github\.io\/x-good-reads\/media\/x\/2102835770784694385\/cover\.png">/);
   const videoOg = "https://yurkingw.github.io/x-good-reads/media/x/2117762468177183064/poster.jpg";
   assert.match(videoPage, new RegExp(`<meta property="og:image" content="${videoOg}">`));
   assert.match(videoPage, /<meta name="twitter:card" content="summary_large_image">/);
