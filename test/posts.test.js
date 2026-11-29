@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { absoluteSiteUrl, buildStoredPost, formatUtc, loadPosts, pickOgImagePath, pickSummaries } from "../src/lib/posts.js";
+import { absoluteSiteUrl, buildStoredPost, formatUtc, loadPosts, officialBroadcast, pickOgImagePath, pickSummaries } from "../src/lib/posts.js";
 
 const ID = "2117512471930167377";
 
@@ -162,6 +162,45 @@ test("uses an animated GIF still frame when that frame is present", () => {
       poster: `/media/x/${listed}/gif-poster-1.jpg`
     }]
   }), `/media/x/${listed}/gif-poster-1.jpg`);
+});
+
+test("an official broadcast URL becomes an embed and a playlist is refused", () => {
+  const id = "2102835770784694385";
+  const post = buildStoredPost({
+    status_id: id,
+    full_text: "replays",
+    images: [`/media/x/${id}/cover.png`],
+    videos: [
+      { src: "https://x.com/i/broadcasts/1AxRnZbVpjaxl?utm_source=tracker" },
+      "https://twitter.com/i/broadcasts/1PKqrNyvmYwGb/",
+      { src: "https://x.com/i/broadcasts/1AxRnZbVpjaxl" }
+    ]
+  });
+  assert.deepEqual(post.videos, [
+    {
+      src: "https://x.com/i/broadcasts/1AxRnZbVpjaxl",
+      embed: "x-broadcast",
+      broadcast_id: "1AxRnZbVpjaxl"
+    },
+    {
+      src: "https://x.com/i/broadcasts/1PKqrNyvmYwGb",
+      embed: "x-broadcast",
+      broadcast_id: "1PKqrNyvmYwGb"
+    }
+  ]);
+  assert.equal(officialBroadcast("https://example.com/i/broadcasts/abc"), null);
+  assert.throws(() => buildStoredPost({
+    status_id: id,
+    full_text: "hls",
+    videos: [{ src: "https://prod-fastly-p.video.pscp.tv/master.m3u8" }]
+  }), /playlist|pscp|broadcasts/);
+  const file = buildStoredPost({
+    status_id: id,
+    full_text: "file",
+    videos: [{ src: `/media/x/${id}/video.mp4`, type: "video/mp4" }]
+  });
+  assert.deepEqual(file.videos, [{ src: `/media/x/${id}/video.mp4`, type: "video/mp4" }]);
+  assert.equal(file.videos[0].embed, undefined);
 });
 
 test("a video post without a poster field uses poster.jpg beside the video", () => {

@@ -717,6 +717,45 @@ main {
   border: 1px solid var(--line);
 }
 
+.videos .broadcast {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: var(--s-4) 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-soft);
+}
+
+.videos .broadcast .twitter-broadcast-rendered {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.videos .broadcast .twitter-broadcast-rendered iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  visibility: visible !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+}
+
+.videos .broadcast:has(.twitter-broadcast-rendered) > blockquote.twitter-broadcast {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
 .notice {
   padding-bottom: var(--s-7);
   padding-inline: max(var(--pad-x), var(--inset-row));

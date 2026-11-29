@@ -90,10 +90,21 @@ permalink: "/x/{{ pagination.items[0].status_id }}/"
     {% if post.videos and post.videos.length %}
     <div class="videos">
       {% for video in post.videos %}
+      {% if video.embed == "x-broadcast" %}
+      <div class="broadcast">
+        <blockquote class="twitter-broadcast" data-broadcast-id="{{ video.broadcast_id }}">
+          <a href="{{ video.src }}">{{ video.src }}</a>
+        </blockquote>
+      </div>
+      {% else %}
       <video controls playsinline preload="metadata"{% if video.poster %} poster="{{ video.poster | url }}"{% endif %} aria-label="Post video">
         <source src="{{ video.src | url }}"{% if video.type %} type="{{ video.type }}"{% endif %}>
       </video>
+      {% endif %}
       {% endfor %}
+      {% if post.has_x_broadcast %}
+      <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+      {% endif %}
     </div>
     {% endif %}
     {% if post.display_images and post.display_images.length %}
