@@ -478,7 +478,8 @@ async function assertCraftOptics(page, homeUrl, postUrl) {
   assert.ok(forced.fit.top > 48 && forced.fit.top <= 96, `wrapped top ${forced.fit.top}`);
   assertThemeFit(forced.fit);
   assert.equal(narrow.segHeight, "24px");
-  assert.equal(narrow.segBg, "rgb(47, 95, 158)");
+  // Default pressed pill is Auto. Light appearance paints that pill black.
+  assert.equal(narrow.segBg, "rgb(0, 0, 0)");
   assert.equal(narrow.segColor, "rgb(255, 255, 255)");
   assert.equal(narrow.segRadius, "999px");
   assert.equal(narrow.segWeight, "600");
