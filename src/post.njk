@@ -40,7 +40,7 @@ permalink: "/x/{{ pagination.items[0].status_id }}/"
     <div class="original-body" lang="en">{{ post.full_text | renderText | safe }}</div>
     <figure class="ms-figure">
       <img src="{{ post.ms.original_image | url }}" alt="{{ post.ms.original_alt }}" loading="lazy">
-      <figcaption>{{ post.ms.original_caption }}</figcaption>
+      <figcaption{% if (post.ms.original_caption | contentLang) == "zh-CN" %} lang="zh-CN"{% endif %}>{{ post.ms.original_caption }}</figcaption>
     </figure>
   </section>
 
