@@ -154,9 +154,42 @@ function normalizeSources(value) {
     if (!url) continue;
     const label = String((item && typeof item === "object" && item.label) || url).replace(/\s+/g, " ").trim();
     if (!label || sources.some((source) => source.url === url)) continue;
-    sources.push({ label, url });
+    const source = { label, url };
+    if (item && typeof item === "object" && item.pill === true) source.pill = true;
+    sources.push(source);
   }
   return sources;
+}
+
+function normalizeMultisource(input, statusId) {
+  if (input.multisource !== true) return null;
+  const ms = input.ms && typeof input.ms === "object" ? input.ms : {};
+  const points = Array.isArray(ms.points)
+    ? ms.points.map((item) => String(item ?? "").replace(/\s+/g, " ").trim()).filter(Boolean)
+    : [];
+  const image = (value) => {
+    const href = mediaReference(value, statusId);
+    if (!href.startsWith("/")) {
+      throw new Error("multisource images must be site-hosted paths under /media/x/<status_id>/");
+    }
+    return href;
+  };
+  return {
+    zh_title: String(ms.zh_title ?? "").replace(/\s+/g, " ").trim(),
+    byline: String(ms.byline ?? "").replace(/\s+/g, " ").trim(),
+    logicrw_heading: String(ms.logicrw_heading ?? "").trim(),
+    logicrw_body: cleanText(ms.logicrw_body),
+    v2ex_heading: String(ms.v2ex_heading ?? "").trim(),
+    v2ex_body: cleanText(ms.v2ex_body),
+    points_heading: String(ms.points_heading ?? "").trim(),
+    points,
+    v2ex_image: image(ms.v2ex_image),
+    v2ex_alt: String(ms.v2ex_alt ?? "").trim(),
+    v2ex_caption: String(ms.v2ex_caption ?? "").trim(),
+    original_image: image(ms.original_image),
+    original_alt: String(ms.original_alt ?? "").trim(),
+    original_caption: String(ms.original_caption ?? "").trim()
+  };
 }
 
 export function pickSummaries(input) {
@@ -246,6 +279,8 @@ export function buildStoredPost(input) {
   const full_text = String(input.full_text ?? "").replace(/\r\n/g, "\n").trim();
   if (!full_text) throw new Error("full_text must not be empty");
   const sources = normalizeSources(input.sources);
+  const multisource = normalizeMultisource(input, status_id);
+  const share_description = cleanText(input.share_description).replace(/\s+/g, " ").trim();
 
   const author_handle = String(input.author_handle ?? "").trim().replace(/^@/, "");
   const author_name = String(input.author_name ?? "").trim();
@@ -276,6 +311,8 @@ export function buildStoredPost(input) {
     images: normalizeImages(input.images, full_text, status_id),
     videos: normalizeVideos(input.videos, status_id),
     ...(sources.length ? { sources } : {}),
+    ...(multisource ? { multisource: true, ms: multisource } : {}),
+    ...(share_description ? { share_description } : {}),
     full_text
   };
 }
@@ -317,6 +354,9 @@ function readSource(file) {
       images: data.images || data.media || [],
       videos: data.videos || [],
       sources: data.sources || [],
+      multisource: data.multisource === true,
+      ms: data.ms,
+      share_description: data.share_description,
       full_text: data.full_text || ""
     };
   }
@@ -336,6 +376,9 @@ function readSource(file) {
     images: data.images || [],
     videos: data.videos || [],
     sources: data.sources || [],
+    multisource: data.multisource === true,
+    ms: data.ms,
+    share_description: data.share_description,
     full_text: parsed.content.trim() || data.full_text || ""
   };
 }

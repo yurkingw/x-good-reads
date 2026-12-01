@@ -21,7 +21,10 @@
     })();
   </script>
   <title>{% if post %}{{ post.title }} · {% endif %}{{ site.title }}</title>
-  {% if post and post.summary_plain %}
+  {% if post and post.share_description %}
+  <meta name="description" content="{{ post.share_description }}">
+  <meta property="og:description" content="{{ post.share_description }}">
+  {% elif post and post.summary_plain %}
   <meta name="description" content="{{ post.summary_plain }}">
   <meta property="og:description" content="{{ post.summary_plain }}">
   {% else %}
@@ -44,7 +47,7 @@
   {% endif %}
   <meta property="og:locale" content="en_US">
   {% set share_title = post.title if post else site.title %}
-  {% set share_description = post.summary_plain if (post and post.summary_plain) else site.description %}
+  {% set share_description = post.share_description if (post and post.share_description) else (post.summary_plain if (post and post.summary_plain) else site.description) %}
   {% set share_image = post.og_image if (post and post.og_image) else site.ogImage %}
   <meta property="og:image" content="{{ share_image }}">
   <meta name="twitter:card" content="summary_large_image">
@@ -54,7 +57,7 @@
   <link rel="icon" href="{{ "/favicon.svg" | url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ "/css/site.css" | url }}">
 </head>
-<body{% if post %} class="is-post"{% else %} class="is-home"{% endif %}>
+<body{% if post and post.multisource %} class="is-post is-multisource"{% elif post %} class="is-post"{% else %} class="is-home"{% endif %}>
   <header class="top">
     <div class="top-inner">
       <div class="brand-lockup">

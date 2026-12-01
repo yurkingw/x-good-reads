@@ -6,6 +6,54 @@ pagination:
   alias: post
 permalink: "/x/{{ pagination.items[0].status_id }}/"
 ---
+{% if post.multisource %}
+<article>
+  <header class="ms-head">
+    <h1 lang="zh-CN">{{ post.ms.zh_title }}</h1>
+    <p class="ms-en-title" lang="en">{{ post.title }}</p>
+    <p class="ms-byline">{{ post.ms.byline }}</p>
+  </header>
+
+  <section class="ms-block" id="logicrw" aria-labelledby="logicrw-heading" lang="zh-CN">
+    <h2 id="logicrw-heading">{{ post.ms.logicrw_heading }}</h2>
+    <div class="ms-prose">{{ post.ms.logicrw_body | renderText | safe }}</div>
+    <figure class="ms-figure">
+      <img src="{{ post.ms.v2ex_image | url }}" alt="{{ post.ms.v2ex_alt }}" loading="lazy">
+      <figcaption>{{ post.ms.v2ex_caption }}</figcaption>
+    </figure>
+  </section>
+
+  <section class="ms-block is-flush" id="v2ex" aria-labelledby="v2ex-heading" lang="zh-CN">
+    <h2 id="v2ex-heading">{{ post.ms.v2ex_heading }}</h2>
+    <div class="ms-prose">{{ post.ms.v2ex_body | renderText | safe }}</div>
+    <h3 id="v2ex-points">{{ post.ms.points_heading }}</h3>
+    <ul class="ms-points">
+      {% for point in post.ms.points %}
+      <li>{{ point }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="ms-block is-quote" id="original" aria-labelledby="original-heading">
+    <h2 id="original-heading">Original</h2>
+    <p class="ms-attr">{{ post.author_name }} · @{{ post.author_handle }} · <time datetime="{{ post.created_at }}">{{ post.created_at_display }}</time></p>
+    <div class="original-body" lang="en">{{ post.full_text | renderText | safe }}</div>
+    <figure class="ms-figure">
+      <img src="{{ post.ms.original_image | url }}" alt="{{ post.ms.original_alt }}" loading="lazy">
+      <figcaption>{{ post.ms.original_caption }}</figcaption>
+    </figure>
+  </section>
+
+  <section class="ms-sources" id="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <ol class="ms-source-list">
+      {% for item in post.sources %}
+      <li><a{% if item.pill %} class="original-url"{% endif %} href="{{ item.url }}" rel="noreferrer noopener">{{ item.label }}</a></li>
+      {% endfor %}
+    </ol>
+  </section>
+</article>
+{% else %}
 <article>
   <h1{% if (post.title | contentLang) == "zh-CN" %} lang="zh-CN"{% endif %}>{{ post.title }}</h1>
 
@@ -126,3 +174,4 @@ permalink: "/x/{{ pagination.items[0].status_id }}/"
     {% endif %}
   </section>
 </article>
+{% endif %}
