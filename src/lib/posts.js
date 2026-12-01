@@ -146,6 +146,19 @@ function cleanText(value) {
   return value.replace(/\r\n/g, "\n").trim();
 }
 
+function normalizeSources(value) {
+  const list = Array.isArray(value) ? value : [];
+  const sources = [];
+  for (const item of list) {
+    const url = safeHttpUrl(typeof item === "string" ? item : item?.url);
+    if (!url) continue;
+    const label = String((item && typeof item === "object" && item.label) || url).replace(/\s+/g, " ").trim();
+    if (!label || sources.some((source) => source.url === url)) continue;
+    sources.push({ label, url });
+  }
+  return sources;
+}
+
 export function pickSummaries(input) {
   const source = input && typeof input === "object" ? input : {};
   return {
@@ -232,6 +245,7 @@ export function buildStoredPost(input) {
   }
   const full_text = String(input.full_text ?? "").replace(/\r\n/g, "\n").trim();
   if (!full_text) throw new Error("full_text must not be empty");
+  const sources = normalizeSources(input.sources);
 
   const author_handle = String(input.author_handle ?? "").trim().replace(/^@/, "");
   const author_name = String(input.author_name ?? "").trim();
@@ -261,6 +275,7 @@ export function buildStoredPost(input) {
     ...pickSummaries(input),
     images: normalizeImages(input.images, full_text, status_id),
     videos: normalizeVideos(input.videos, status_id),
+    ...(sources.length ? { sources } : {}),
     full_text
   };
 }
@@ -301,6 +316,7 @@ function readSource(file) {
       summary_zh: data.summary_zh,
       images: data.images || data.media || [],
       videos: data.videos || [],
+      sources: data.sources || [],
       full_text: data.full_text || ""
     };
   }
@@ -319,6 +335,7 @@ function readSource(file) {
     summary_zh: data.summary_zh,
     images: data.images || [],
     videos: data.videos || [],
+    sources: data.sources || [],
     full_text: parsed.content.trim() || data.full_text || ""
   };
 }
