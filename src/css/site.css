@@ -549,9 +549,18 @@ main {
 
 .meta .source-links { grid-column: 1 / -1; }
 
-.meta .source-links a { display: block; }
+.meta .source-links dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 
-.meta .source-links a + a { margin-top: var(--s-1); }
+.meta .source-links a {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+}
 
 .original-url {
   display: inline-flex;
