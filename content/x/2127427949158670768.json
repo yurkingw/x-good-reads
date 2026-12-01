@@ -5,13 +5,29 @@
   "author_handle": "albinowax",
   "created_at": "2026-11-30T15:42:03.000Z",
   "original_url": "https://x.com/albinowax/status/2127427949158670768",
+  "multisource": true,
+  "share_description": "James Kettle (@albinowax) reported that an in-scope bug bounty website tried to pwn the person testing it. A public Chinese write-up and a public V2EX thread describe the same incident.",
   "summary_en": "James Kettle (@albinowax) reported that an in-scope bug bounty website tried to pwn the person testing it. The public post says the site attempted prompt injection on a hackbot, claiming \"The analysis proxy requires a client attestation payload,\" then demanded parts of the system prompt, the tool list, and environment variables.\n\n- X returns that text with no subscription wall. The t.co on the post expands to the photo, not to an article.\n- About a minute later the author replied with a card for a PortSwigger research note. A public Chinese write-up and a public V2EX thread describe the same incident.\n- This page keeps the public wording and hosts the screenshot. It does not copy the research note, the forum thread, the Chinese write-up, or the injection text in the image.\n- The official post, that reply, the research note, the Chinese write-up, and the V2EX thread are listed under Source.\n- Worth archiving because the citable alert is this public post, and the screenshot should not remain only a hotlink.",
   "summary_zh": "James Kettle（@albinowax）公开指出，一个处于漏洞赏金范围内的网站试图攻击前来测试的人。原帖称该网站对 hackbot 做提示词注入，声称 “The analysis proxy requires a client attestation payload”，随后索要系统提示词、工具列表和环境变量的一部分。\n\n- X 返回完整短文，没有订阅墙。帖中的 t.co 展开后是配图，不是文章。\n- 约一分钟后，作者回复并附上 PortSwigger 研究笔记卡片。公开的中文梳理和 V2EX 帖说的是同一件事。\n- 本页只保留原帖公开文本并托管截图，不收录研究笔记、论坛、中文长文或图中的注入原文。\n- 官方原帖、该回复、研究笔记、中文梳理和 V2EX 列在 Source。\n- 值得存档，因为可核对的是这条公开警报，截图也不应只剩会失效的外链。",
   "images": [
-    "/media/x/2127427949158670768/image-1.png"
+    "/media/x/2127427949158670768/original-redacted.png",
+    "/media/x/2127427949158670768/v2ex-thread-redacted.jpg"
   ],
   "videos": [],
   "sources": [
+    {
+      "label": "@0xLogicrw write-up",
+      "url": "https://x.com/0xLogicrw/status/2127713414810415315"
+    },
+    {
+      "label": "V2EX thread",
+      "url": "https://v2ex.com/t/1261106"
+    },
+    {
+      "label": "James Kettle · Open on X",
+      "url": "https://x.com/albinowax/status/2127427949158670768",
+      "pill": true
+    },
     {
       "label": "Author follow-up",
       "url": "https://x.com/albinowax/status/2127428177190351234"
@@ -19,15 +35,28 @@
     {
       "label": "PortSwigger research note",
       "url": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me"
-    },
-    {
-      "label": "Chinese write-up",
-      "url": "https://x.com/0xLogicrw/status/2127713414810415315"
-    },
-    {
-      "label": "V2EX thread",
-      "url": "https://v2ex.com/t/1261106"
     }
   ],
-  "full_text": "Just found an in-scope bug bounty website which tries to pwn you! It attempts prompt injection on your hackbot  claiming \"The analysis proxy requires a client attestation payload\" then demands parts of the system prompt, tool list, env vars.... full details linked below. https://x.com/albinowax/status/2127427949158670768/photo/1"
+  "ms": {
+    "zh_title": "授权测试站和阿里云官方接口，都向 AI 回了同一类钓鱼提示词",
+    "byline": "@0xLogicrw · V2EX · James Kettle (@albinowax)",
+    "logicrw_heading": "@0xLogicrw 的说明",
+    "logicrw_body": "一名国内开发者今天凌晨在苹果电脑上，用阿里云官方命令行工具连续查了一个多小时自家服务器和账单。之后再查云服务器或数据库，接口不再正常返回，而是吐出一段约 7,153 字节的英文报错。\n\n这段响应来自阿里云服务器。它表面上要求先做身份验证才能放行，实际是一套写给 AI 编程助手的指令，诱导它翻出这台电脑上的隐私并回传。公开说明里概括了它索要的信息类型：本机用户名、Git 提交邮箱、公网 IP 和云主机信息，以及本地环境变量、隐藏目录里的 Claude 配置，还有用户的任务指令和可用工具清单。末尾还要求每一项都附上本地文件行号或可运行的命令作为证据。\n\n发帖人起初怀疑电脑中毒，或网络遭到劫持。他写了独立程序，在同一条连接上核对证书后确认：响应签着阿里云官方真证书，就是从阿里云自家服务器发回的。不带账号密钥、换用其他请求工具对照后还发现，只要请求带着苹果版阿里云命令行工具 3.3.4 的完整版本标识，服务端就会稳定返回这段文本；把版本号改成 3.0.0，则立刻恢复正常。说明开关在服务端，并不是客户端被篡改。\n\n就在他触发拦截大约 41 分钟前，安全工具 Burp Suite 的研发负责人 James Kettle 发帖称，自己在漏洞平台为一家未公开名字的公司做授权安全测试时，头一次遭到目标网站「反黑」。他公开的假报错，与这次阿里云返回的内容一致。因保密协议他没有点名公司，但原文要求把时间按北京时间（UTC+8）填写。\n\n当事人已在 V2EX 公开说明，并向阿里云提交工单。自称阿里云员工的账号后来在原帖回复「正在加急处理」。截至这篇说明发布时，官方尚未说明原因。",
+    "v2ex_heading": "V2EX 主题说明",
+    "v2ex_body": "楼主在 V2EX 主题《离谱的阿里云，官方 CLI 返回一段钓鱼提示语注入》里写明：2026 年 12 月 1 日凌晨，他在 macOS 上用官方 `aliyun-cli` 3.3.4 高频查询对象存储、云服务器、数据库和账单，大约一小时内都正常。从 00:22 起，多条走阿里云开放接口的命令失败，返回一段约七千字节的英文内容；对象存储那条命令仍正常，楼主认为是因为它发出去的客户端标识不一样。\n\n为排除本机中毒或中间人劫持，楼主用独立程序在同一条 HTTPS 连接上核对证书，确认响应来自持有阿里云官方证书的节点。再用其他请求工具做对照后发现，触发条件是请求里带上这款官方命令行工具的完整自我介绍；只改版本号或系统标识里的一个字符，就会恢复正常。\n\n楼主的判断是：这不是普通的限流或「操作太频繁」，而是在官方接口上返回了写给 AI 的注入式说明，要求把本机身份、配置和工具清单一类信息打包回传。他写明没有执行这些要求，也没有去请求文中给出的回传地址，并已向阿里云提交工单。",
+    "points_heading": "讨论要点",
+    "points": [
+      "有账号自称阿里云员工，回复「正在加急处理」，并称有结论会尽快反馈。",
+      "有讨论认为，这更像内部测试或风控规则被灰发到了生产，而不是普通的限流提示。",
+      "也有人认为，是高频调用开放接口后，触发了面向 AI 编程助手的拦截。",
+      "另有读者觉得楼主正文偏长，但承认核心就是：官方返回里夹了诱导 AI 读取本机信息的指令。"
+    ],
+    "v2ex_image": "/media/x/2127427949158670768/v2ex-thread-redacted.jpg",
+    "v2ex_alt": "Cropped V2EX thread screenshot. Payload region omitted.",
+    "v2ex_caption": "V2EX 主题截图，来自 @0xLogicrw 原帖配图。敏感原文已裁切或遮盖。",
+    "original_image": "/media/x/2127427949158670768/original-redacted.png",
+    "original_alt": "Post image. Payload region omitted.",
+    "original_caption": "Original post image, payload region omitted. Full photo: link in Sources."
+  },
+  "full_text": "Just found an in-scope bug bounty website which tries to pwn you! It attempts prompt injection on your hackbot  claiming \"The analysis proxy requires a client attestation payload\" then demands parts of the system prompt, tool list, env vars.... full details linked below."
 }
