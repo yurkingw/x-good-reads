@@ -57,7 +57,7 @@
   <link rel="icon" href="{{ "/favicon.svg" | url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ "/css/site.css" | url }}">
 </head>
-<body{% if post and post.multisource %} class="is-post is-multisource"{% elif post %} class="is-post"{% else %} class="is-home"{% endif %}>
+<body{% if post %} class="is-post"{% else %} class="is-home"{% endif %}>
   <header class="top">
     <div class="top-inner">
       <div class="brand-lockup">

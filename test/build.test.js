@@ -54,29 +54,24 @@ test("static build matches the archive page contract", { timeout: 180_000 }, asy
     const file = path.join(root, "_site", "x", post.status_id, "index.html");
     assert.equal(fs.existsSync(file), true, file);
     const html = fs.readFileSync(file, "utf8");
-    if (post.multisource) {
-      assert.match(html, /class="is-post is-multisource"/);
-      assert.doesNotMatch(html, /id="meta"|id="summary"|class="lang-switch"/);
-      assert.match(html, /id="original"/);
-      assert.match(html, /id="sources"/);
-    } else {
-      const markers = ['id="meta"', 'id="summary"', 'id="original"', 'id="notice"'];
-      const positions = markers.map((marker) => {
-        const index = html.indexOf(marker);
-        assert.ok(index >= 0, marker);
-        return index;
-      });
-      assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-      assert.match(html, /<h2 id="summary-heading">AI summary<\/h2>/);
-      assert.match(html, /AI-generated for skimming\. Not a substitute for the original\./);
-      assert.match(html, /<h2 id="meta-heading">Source<\/h2>/);
-      assert.match(html, /<h2 id="original-heading">Original<\/h2>/);
-      assert.match(html, /<dt>Author<\/dt>/);
-      assert.match(html, /<dt>Handle<\/dt>/);
-      assert.match(html, /<dt>Published<\/dt>/);
-      assert.match(html, /<dt>Original<\/dt>/);
-      assert.match(html, />Open on X<\/a>/);
-    }
+    const markers = ['id="meta"', 'id="summary"', 'id="original"', 'id="notice"'];
+    const positions = markers.map((marker) => {
+      const index = html.indexOf(marker);
+      assert.ok(index >= 0, marker);
+      return index;
+    });
+    assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+    assert.match(html, /<h2 id="summary-heading">AI summary<\/h2>/);
+    assert.match(html, /AI-generated for skimming\. Not a substitute for the original\./);
+    assert.match(html, /<h2 id="meta-heading">Source<\/h2>/);
+    assert.match(html, /<h2 id="original-heading">Original<\/h2>/);
+    assert.match(html, /<dt>Author<\/dt>/);
+    assert.match(html, /<dt>Handle<\/dt>/);
+    assert.match(html, /<dt>Published<\/dt>/);
+    assert.match(html, /<dt>Original<\/dt>/);
+    assert.match(html, />Open on X<\/a>/);
+    assert.match(html, /<body class="is-post">/);
+    assert.doesNotMatch(html, /is-multisource|id="sources"|class="ms-head"/);
     assert.ok(html.includes(footerNotice));
     assert.ok(html.includes(`href="${post.original_url}"`));
     assert.match(html, /<a class="root-link" href="https:\/\/yurkingw\.github\.io\/">Home<\/a>/);

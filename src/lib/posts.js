@@ -161,37 +161,6 @@ function normalizeSources(value) {
   return sources;
 }
 
-function normalizeMultisource(input, statusId) {
-  if (input.multisource !== true) return null;
-  const ms = input.ms && typeof input.ms === "object" ? input.ms : {};
-  const points = Array.isArray(ms.points)
-    ? ms.points.map((item) => String(item ?? "").replace(/\s+/g, " ").trim()).filter(Boolean)
-    : [];
-  const image = (value) => {
-    const href = mediaReference(value, statusId);
-    if (!href.startsWith("/")) {
-      throw new Error("multisource images must be site-hosted paths under /media/x/<status_id>/");
-    }
-    return href;
-  };
-  return {
-    zh_title: String(ms.zh_title ?? "").replace(/\s+/g, " ").trim(),
-    byline: String(ms.byline ?? "").replace(/\s+/g, " ").trim(),
-    logicrw_heading: String(ms.logicrw_heading ?? "").trim(),
-    logicrw_body: cleanText(ms.logicrw_body),
-    v2ex_heading: String(ms.v2ex_heading ?? "").trim(),
-    v2ex_body: cleanText(ms.v2ex_body),
-    points_heading: String(ms.points_heading ?? "").trim(),
-    points,
-    v2ex_image: image(ms.v2ex_image),
-    v2ex_alt: String(ms.v2ex_alt ?? "").trim(),
-    v2ex_caption: String(ms.v2ex_caption ?? "").trim(),
-    original_image: image(ms.original_image),
-    original_alt: String(ms.original_alt ?? "").trim(),
-    original_caption: String(ms.original_caption ?? "").trim()
-  };
-}
-
 export function pickSummaries(input) {
   const source = input && typeof input === "object" ? input : {};
   return {
@@ -279,7 +248,6 @@ export function buildStoredPost(input) {
   const full_text = String(input.full_text ?? "").replace(/\r\n/g, "\n").trim();
   if (!full_text) throw new Error("full_text must not be empty");
   const sources = normalizeSources(input.sources);
-  const multisource = normalizeMultisource(input, status_id);
   const share_description = cleanText(input.share_description).replace(/\s+/g, " ").trim();
 
   const author_handle = String(input.author_handle ?? "").trim().replace(/^@/, "");
@@ -311,15 +279,19 @@ export function buildStoredPost(input) {
     images: normalizeImages(input.images, full_text, status_id),
     videos: normalizeVideos(input.videos, status_id),
     ...(sources.length ? { sources } : {}),
-    ...(multisource ? { multisource: true, ms: multisource } : {}),
     ...(share_description ? { share_description } : {}),
     full_text
   };
 }
 
-function present(stored) {
+function present(stored, source) {
   const videos = stored.videos || [];
   const posters = new Set(videos.map((video) => video.poster).filter(Boolean));
+  // Paths named in full_text are omitted from the gallery. The share image
+  // still follows the listed order, so an inlined image-1.png stays og:image.
+  const listed = source
+    ? normalizeImages(source.images || [], "", stored.status_id)
+    : (stored.images || []);
   return {
     ...stored,
     has_x_broadcast: videos.some((video) => video.embed === "x-broadcast"),
@@ -327,7 +299,7 @@ function present(stored) {
     page_url: `/x/${stored.status_id}/`,
     created_at_display: formatUtc(stored.created_at),
     summary_plain: (stored.summary_en || stored.summary_zh).replace(/\s+/g, " ").trim().slice(0, 180),
-    og_image: absoluteSiteUrl(pickOgImagePath(stored))
+    og_image: absoluteSiteUrl(pickOgImagePath({ ...stored, images: listed }))
   };
 }
 
@@ -354,8 +326,6 @@ function readSource(file) {
       images: data.images || data.media || [],
       videos: data.videos || [],
       sources: data.sources || [],
-      multisource: data.multisource === true,
-      ms: data.ms,
       share_description: data.share_description,
       full_text: data.full_text || ""
     };
@@ -376,8 +346,6 @@ function readSource(file) {
     images: data.images || [],
     videos: data.videos || [],
     sources: data.sources || [],
-    multisource: data.multisource === true,
-    ms: data.ms,
     share_description: data.share_description,
     full_text: parsed.content.trim() || data.full_text || ""
   };
@@ -393,7 +361,8 @@ export function loadPosts(dir = path.join(process.cwd(), "content", "x")) {
   for (const name of files) {
     const file = path.join(dir, name);
     const base = name.replace(/\.(json|md)$/, "");
-    const stored = buildStoredPost(readSource(file));
+    const source = readSource(file);
+    const stored = buildStoredPost(source);
     if (stored.status_id !== base) {
       throw new Error(`${name}: filename must match status_id (parsed as ${stored.status_id}). Quote long numbers.`);
     }
@@ -401,7 +370,7 @@ export function loadPosts(dir = path.join(process.cwd(), "content", "x")) {
       throw new Error(`${name}: status_id ${stored.status_id} duplicates ${seen.get(stored.status_id)}`);
     }
     seen.set(stored.status_id, name);
-    posts.push(present(stored));
+    posts.push(present(stored, source));
   }
   return posts.sort((a, b) => {
     const byTime = String(b.created_at).localeCompare(String(a.created_at));
