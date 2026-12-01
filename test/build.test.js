@@ -714,7 +714,7 @@ async function assertTopControl(page) {
     const button = document.querySelector(".back-to-top");
     const index = nodes.indexOf(button);
     if (index <= 0) return { index };
-    nodes[index - 1].focus();
+    nodes[index - 1].focus({ preventScroll: true });
     return { index };
   });
   assert.ok(reached.index > 0, JSON.stringify(reached));
@@ -725,6 +725,12 @@ async function assertTopControl(page) {
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.evaluate(() => { window.__scrollOpts = []; });
+  const beforeEnter = await page.evaluate(() => ({
+    y: window.scrollY,
+    ih: window.innerHeight,
+    onButton: document.activeElement.classList.contains("back-to-top")
+  }));
+  assert.ok(beforeEnter.onButton && beforeEnter.y >= beforeEnter.ih, JSON.stringify(beforeEnter));
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => window.scrollY < 2);
   const reduced = await page.evaluate(() => window.__scrollOpts);
@@ -735,6 +741,12 @@ async function assertTopControl(page) {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.locator(".back-to-top").focus();
   await page.evaluate(() => { window.__scrollOpts = []; });
+  const beforeSpace = await page.evaluate(() => ({
+    y: window.scrollY,
+    ih: window.innerHeight,
+    onButton: document.activeElement.classList.contains("back-to-top")
+  }));
+  assert.ok(beforeSpace.onButton && beforeSpace.y >= beforeSpace.ih, JSON.stringify(beforeSpace));
   await page.keyboard.press("Space");
   await page.waitForFunction(() => window.scrollY < 2);
   const smooth = await page.evaluate(() => window.__scrollOpts);
