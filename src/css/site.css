@@ -547,6 +547,12 @@ main {
 
 .meta time { white-space: nowrap; }
 
+.meta .source-links { grid-column: 1 / -1; }
+
+.meta .source-links a { display: block; }
+
+.meta .source-links a + a { margin-top: var(--s-1); }
+
 .original-url {
   display: inline-flex;
   align-items: center;

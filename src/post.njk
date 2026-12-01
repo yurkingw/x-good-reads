@@ -34,6 +34,16 @@ permalink: "/x/{{ pagination.items[0].status_id }}/"
         <dt>Original</dt>
         <dd><a class="original-url" href="{{ post.original_url }}">Open on X</a></dd>
       </div>
+      {% if post.sources and post.sources.length %}
+      <div class="source-links">
+        <dt>Links</dt>
+        <dd>
+          {% for item in post.sources %}
+          <a href="{{ item.url }}" rel="noreferrer noopener">{{ item.label }}</a>
+          {% endfor %}
+        </dd>
+      </div>
+      {% endif %}
     </dl>
   </section>
 

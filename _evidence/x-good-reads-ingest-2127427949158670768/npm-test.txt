@@ -1,0 +1,323 @@
+
+> test
+> node --test test/*.js
+
+TAP version 13
+# [11ty] Writing ./_site/index.html from ./src/index.njk
+# [11ty] Writing ./_site/x/2127427949158670768/index.html from ./src/post.njk
+# [11ty] Writing ./_site/x/2125008806249930999/index.html from ./src/post.njk
+# [11ty] Writing ./_site/x/2121523434400461090/index.html from ./src/post.njk
+# [11ty] Writing ./_site/x/2120211695453028770/index.html from ./src/post.njk
+# [11ty] Writing ./_site/x/2117762468177183064/index.html from ./src/post.njk
+# [11ty] Writing ./_site/x/2117512471930167377/index.html from ./src/post.njk
+# [11ty] Writing ./_site/x/2102835770784694385/index.html from ./src/post.njk
+# [11ty] Copied 36 Wrote 8 files in 0.25 seconds (v3.1.8)
+# EN_UI_RUNTIME {"status":"ran","rows":[{"route":"post","viewport":"1280x800","theme":"day","maxOver":0,"scrollWidth":1280,"clientWidth":1280,"hit":44,"pressed":{"background":"rgb(47, 95, 158)","color":"rgb(255, 255, 255)"}},{"route":"post","viewport":"1280x800","theme":"night","maxOver":0,"scrollWidth":1280,"clientWidth":1280,"hit":44,"pressed":{"background":"rgb(181, 74, 74)","color":"rgb(255, 255, 255)"}},{"route":"post","viewport":"375x812","theme":"day","maxOver":0,"scrollWidth":375,"clientWidth":375,"hit":44,"pressed":{"background":"rgb(47, 95, 158)","color":"rgb(255, 255, 255)"}},{"route":"post","viewport":"375x812","theme":"night","maxOver":0,"scrollWidth":375,"clientWidth":375,"hit":44,"pressed":{"background":"rgb(181, 74, 74)","color":"rgb(255, 255, 255)"}},{"route":"index","viewport":"1280x800","theme":"day","maxOver":0,"scrollWidth":1280,"clientWidth":1280,"hit":44,"pressed":{"background":"rgb(47, 95, 158)","color":"rgb(255, 255, 255)"}},{"route":"index","viewport":"1280x800","theme":"night","maxOver":0,"scrollWidth":1280,"clientWidth":1280,"hit":44,"pressed":{"background":"rgb(181, 74, 74)","color":"rgb(255, 255, 255)"}},{"route":"index","viewport":"375x812","theme":"day","maxOver":0,"scrollWidth":375,"clientWidth":375,"hit":44,"pressed":{"background":"rgb(47, 95, 158)","color":"rgb(255, 255, 255)"}},{"route":"index","viewport":"375x812","theme":"night","maxOver":0,"scrollWidth":375,"clientWidth":375,"hit":44,"pressed":{"background":"rgb(181, 74, 74)","color":"rgb(255, 255, 255)"}}]}
+# Subtest: static build matches the archive page contract
+ok 1 - static build matches the archive page contract
+  ---
+  duration_ms: 8866.752307
+  type: 'test'
+  ...
+# Subtest: contentLang marks Chinese blocks and leaves a Latin block in English
+ok 2 - contentLang marks Chinese blocks and leaves a Latin block in English
+  ---
+  duration_ms: 1.465879
+  type: 'test'
+  ...
+# Subtest: residual UI scan ignores Chinese blocks tagged zh-CN
+ok 3 - residual UI scan ignores Chinese blocks tagged zh-CN
+  ---
+  duration_ms: 4.105272
+  type: 'test'
+  ...
+# Subtest: residual UI scan ignores a Chinese post title copied into the document title
+ok 4 - residual UI scan ignores a Chinese post title copied into the document title
+  ---
+  duration_ms: 0.282218
+  type: 'test'
+  ...
+# Subtest: ingest workflow exposes the bot contract and dispatches Pages
+ok 5 - ingest workflow exposes the bot contract and dispatches Pages
+  ---
+  duration_ms: 1.140895
+  type: 'test'
+  ...
+# Subtest: pages workflow is the only publish path
+ok 6 - pages workflow is the only publish path
+  ---
+  duration_ms: 0.294994
+  type: 'test'
+  ...
+# Subtest: ingest counts summaries with the published rules and fails before a file is written
+ok 7 - ingest counts summaries with the published rules and fails before a file is written
+  ---
+  duration_ms: 0.492453
+  type: 'test'
+  ...
+# Subtest: ingest workflow records the summary limits before the commit step
+ok 8 - ingest workflow records the summary limits before the commit step
+  ---
+  duration_ms: 0.216447
+  type: 'test'
+  ...
+# Subtest: readme documents summary length limits
+ok 9 - readme documents summary length limits
+  ---
+  duration_ms: 0.388273
+  type: 'test'
+  ...
+# Subtest: archived critical-thinking summaries stay inside the target bands
+ok 10 - archived critical-thinking summaries stay inside the target bands
+  ---
+  duration_ms: 1.594243
+  type: 'test'
+  ...
+# Subtest: readme documents the contract and the live urls
+ok 11 - readme documents the contract and the live urls
+  ---
+  duration_ms: 0.576118
+  type: 'test'
+  ...
+# Subtest: repo copy does not name a chat app or a city clock
+ok 12 - repo copy does not name a chat app or a city clock
+  ---
+  duration_ms: 7.758492
+  type: 'test'
+  ...
+# Subtest: public lede has no parenthetical
+ok 13 - public lede has no parenthetical
+  ---
+  duration_ms: 0.241556
+  type: 'test'
+  ...
+# Subtest: spacing uses only the eight-step scale
+ok 14 - spacing uses only the eight-step scale
+  ---
+  duration_ms: 4.102181
+  type: 'test'
+  ...
+# Subtest: type scale is six roles with a real summary/original split
+ok 15 - type scale is six roles with a real summary/original split
+  ---
+  duration_ms: 4.826441
+  type: 'test'
+  ...
+# Subtest: day and night tokens move together
+ok 16 - day and night tokens move together
+  ---
+  duration_ms: 1.504139
+  type: 'test'
+  ...
+# Subtest: shared header links home and posts back to the root site
+ok 17 - shared header links home and posts back to the root site
+  ---
+  duration_ms: 0.699171
+  type: 'test'
+  ...
+# Subtest: theme and language share one segmented control
+ok 18 - theme and language share one segmented control
+  ---
+  duration_ms: 1.92208
+  type: 'test'
+  ...
+# Subtest: index, summary, and original use the reading rhythm
+ok 19 - index, summary, and original use the reading rhythm
+  ---
+  duration_ms: 5.575578
+  type: 'test'
+  ...
+# Subtest: back to top is one bottom-right accent pill
+ok 20 - back to top is one bottom-right accent pill
+  ---
+  duration_ms: 3.960795
+  type: 'test'
+  ...
+# No full_text was provided. Using best-effort fetched text. X articles often return only a link; check what was captured.
+# No full_text was provided. Using best-effort fetched text. X articles often return only a link; check what was captured.
+# No full_text was provided. Using best-effort fetched text. X articles often return only a link; check what was captured.
+# No full_text was provided. Using best-effort fetched text. X articles often return only a link; check what was captured.
+# Subtest: resolveStatusId accepts either input and rejects a mismatch
+ok 21 - resolveStatusId accepts either input and rejects a mismatch
+  ---
+  duration_ms: 1.318519
+  type: 'test'
+  ...
+# Subtest: does not fetch when full_text is provided
+ok 22 - does not fetch when full_text is provided
+  ---
+  duration_ms: 2.163015
+  type: 'test'
+  ...
+# Subtest: fetch failure writes nothing
+ok 23 - fetch failure writes nothing
+  ---
+  duration_ms: 0.658715
+  type: 'test'
+  ...
+# Subtest: uses the second mirror when the first one fails and hosts media locally
+ok 24 - uses the second mirror when the first one fails and hosts media locally
+  ---
+  duration_ms: 3.568683
+  type: 'test'
+  ...
+# Subtest: pickFetchedPost prefers an mp4 over a playlist and keeps the thumbnail separate
+ok 25 - pickFetchedPost prefers an mp4 over a playlist and keeps the thumbnail separate
+  ---
+  duration_ms: 0.468094
+  type: 'test'
+  ...
+# Subtest: media download failure does not write a remote thumbnail as success
+ok 26 - media download failure does not write a remote thumbnail as success
+  ---
+  duration_ms: 0.649821
+  type: 'test'
+  ...
+# Subtest: rejects an HTML payload or a file over 95MB instead of archiving it
+ok 27 - rejects an HTML payload or a file over 95MB instead of archiving it
+  ---
+  duration_ms: 6.045358
+  type: 'test'
+  ...
+# Subtest: pickFetchedPost prefers article text
+ok 28 - pickFetchedPost prefers article text
+  ---
+  duration_ms: 0.196729
+  type: 'test'
+  ...
+# Subtest: rejects an over-limit English summary and writes nothing
+ok 29 - rejects an over-limit English summary and writes nothing
+  ---
+  duration_ms: 0.87189
+  type: 'test'
+  ...
+# Subtest: rejects an over-limit Chinese summary and writes nothing
+ok 30 - rejects an over-limit Chinese summary and writes nothing
+  ---
+  duration_ms: 0.779887
+  type: 'test'
+  ...
+# Subtest: rejects when both summaries are over the limit and writes nothing
+ok 31 - rejects when both summaries are over the limit and writes nothing
+  ---
+  duration_ms: 1.590075
+  type: 'test'
+  ...
+# Subtest: accepts empty summaries and summaries inside the target band
+ok 32 - accepts empty summaries and summaries inside the target band
+  ---
+  duration_ms: 0.873614
+  type: 'test'
+  ...
+# Subtest: accepts summaries at the hard max, including hyphenated words and spaced Chinese
+ok 33 - accepts summaries at the hard max, including hyphenated words and spaced Chinese
+  ---
+  duration_ms: 0.778682
+  type: 'test'
+  ...
+# Subtest: cli writes a file and a status id output
+ok 34 - cli writes a file and a status id output
+  ---
+  duration_ms: 146.736745
+  type: 'test'
+  ...
+# Subtest: formats an ISO instant as UTC without shifting the clock
+ok 35 - formats an ISO instant as UTC without shifting the clock
+  ---
+  duration_ms: 22.09203
+  type: 'test'
+  ...
+# Subtest: rejects an unquoted snowflake id and a mismatched filename
+ok 36 - rejects an unquoted snowflake id and a mismatched filename
+  ---
+  duration_ms: 2.367436
+  type: 'test'
+  ...
+# Subtest: loads markdown and keeps image urls that are not already in the text
+ok 37 - loads markdown and keeps image urls that are not already in the text
+  ---
+  duration_ms: 5.78234
+  type: 'test'
+  ...
+# Subtest: keeps site-hosted images and videos and rejects X CDN media
+ok 38 - keeps site-hosted images and videos and rejects X CDN media
+  ---
+  duration_ms: 0.80359
+  type: 'test'
+  ...
+# Subtest: loads a site video from a content file
+ok 39 - loads a site video from a content file
+  ---
+  duration_ms: 1.118201
+  type: 'test'
+  ...
+# Subtest: picks a hosted photo, then a video poster, then the site default
+ok 40 - picks a hosted photo, then a video poster, then the site default
+  ---
+  duration_ms: 0.324427
+  type: 'test'
+  ...
+# Subtest: uses an animated GIF still frame when that frame is present
+ok 41 - uses an animated GIF still frame when that frame is present
+  ---
+  duration_ms: 0.738294
+  type: 'test'
+  ...
+# Subtest: an official broadcast URL becomes an embed and a playlist is refused
+ok 42 - an official broadcast URL becomes an embed and a playlist is refused
+  ---
+  duration_ms: 0.993516
+  type: 'test'
+  ...
+# Subtest: a video post without a poster field uses poster.jpg beside the video
+ok 43 - a video post without a poster field uses poster.jpg beside the video
+  ---
+  duration_ms: 0.620765
+  type: 'test'
+  ...
+# Subtest: loaded posts expose an absolute in-site og_image
+ok 44 - loaded posts expose an absolute in-site og_image
+  ---
+  duration_ms: 4.98846
+  type: 'test'
+  ...
+# Subtest: fills a missing title and original url
+ok 45 - fills a missing title and original url
+  ---
+  duration_ms: 0.415852
+  type: 'test'
+  ...
+# Subtest: preserves single newlines and linkifies urls
+ok 46 - preserves single newlines and linkifies urls
+  ---
+  duration_ms: 11.543795
+  type: 'test'
+  ...
+# Subtest: renders markdown headings and images
+ok 47 - renders markdown headings and images
+  ---
+  duration_ms: 1.563017
+  type: 'test'
+  ...
+# Subtest: keeps external page urls as links
+ok 48 - keeps external page urls as links
+  ---
+  duration_ms: 0.689328
+  type: 'test'
+  ...
+# Subtest: escapes raw html
+ok 49 - escapes raw html
+  ---
+  duration_ms: 0.609158
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9005.588836
+EXIT:0
