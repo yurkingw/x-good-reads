@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -39,22 +40,26 @@ test("multisource is an explicit opt-in and extra links do not upgrade a post", 
     multisource: true,
     ms: {
       v2ex_image: "https://pbs.twimg.com/media/a.jpg",
-      original_image: "/media/x/123456789012345/original-redacted.png"
+      original_image: "/media/x/123456789012345/image-1.png"
     }
   }), /twimg|CDN|site-hosted/);
 });
 
-test("this post's files drop the unredacted image and do not name a twimg host", () => {
-  assert.equal(fs.existsSync(path.join(mediaDir, "image-1.png")), false);
+test("this post hosts the original images and does not name a twimg host", () => {
   const names = fs.readdirSync(mediaDir).sort();
-  assert.deepEqual(names, ["original-redacted.png", "v2ex-thread-redacted.jpg"]);
+  assert.deepEqual(names, ["image-1.png", "v2ex-thread.jpg"]);
+  for (const name of ["original-redacted.png", "v2ex-thread-redacted.jpg"]) {
+    assert.equal(workingTreeHas(name), false, name);
+  }
 
-  const jpg = fs.readFileSync(path.join(mediaDir, "v2ex-thread-redacted.jpg"));
-  const png = fs.readFileSync(path.join(mediaDir, "original-redacted.png"));
-  assert.equal(jpg.length, 118937);
-  assert.equal(png.length, 132683);
-  assert.deepEqual(jpegSize(jpg), [978, 1200]);
+  const png = fs.readFileSync(path.join(mediaDir, "image-1.png"));
+  const jpg = fs.readFileSync(path.join(mediaDir, "v2ex-thread.jpg"));
+  assert.equal(png.length, 533174);
+  assert.equal(jpg.length, 276057);
+  assert.equal(sha256(png), "7c28a90d100efdf97849d43d4443925805cc9294d08e53dc71dabac64f73e7ce");
+  assert.equal(sha256(jpg), "8d165cb14cd70a83dc81c6a8a67914e599db5500772b56940d3fe0b59ed46769");
   assert.deepEqual(pngSize(png), [1280, 3091]);
+  assert.deepEqual(jpegSize(jpg), [1162, 1426]);
 
   const raw = fs.readFileSync(path.join(root, "content", "x", `${ID}.json`), "utf8");
   const data = JSON.parse(raw);
@@ -70,9 +75,26 @@ test("this post's files drop the unredacted image and do not name a twimg host",
   ]);
   assert.equal(data.sources.filter((item) => item.pill === true).length, 1);
   assert.equal(data.sources[2].pill, true);
-  assert.equal(data.images.includes(`/media/x/${ID}/image-1.png`), false);
-  assert.equal(raw.includes("image-1.png"), false);
+  assert.deepEqual(data.images, [
+    `/media/x/${ID}/image-1.png`,
+    `/media/x/${ID}/v2ex-thread.jpg`
+  ]);
+  assert.equal(data.ms.v2ex_image, `/media/x/${ID}/v2ex-thread.jpg`);
+  assert.equal(data.ms.original_image, `/media/x/${ID}/image-1.png`);
+  assert.equal(data.ms.v2ex_alt, "Screenshot of the V2EX thread, from @0xLogicrw's post.");
+  assert.equal(data.ms.v2ex_caption, "V2EX 主题截图，来自 @0xLogicrw 原帖配图。");
+  assert.equal(data.ms.original_alt, "Original image from James Kettle's post.");
+  assert.equal(data.ms.original_caption, "James Kettle 原帖配图。");
   assert.equal(raw.includes("twimg.com"), false);
+  assert.equal(raw.includes("redacted"), false);
+  assert.equal(raw.includes("payload omitted"), false);
+  assert.equal(raw.includes("已遮盖"), false);
+  const page = loadPosts().find((post) => post.status_id === ID);
+  assert.equal(
+    page.og_image,
+    "https://yurkingw.github.io/x-good-reads/media/x/2127427949158670768/image-1.png"
+  );
+  assert.equal(page.og_image.includes("twimg.com"), false);
   assert.equal(data.full_text.includes("hackbot  claiming"), true);
   assert.equal(data.full_text.includes("/photo/1"), false);
   assert.equal(data.share_description.includes("analysis proxy"), false);
@@ -110,7 +132,7 @@ test("the multisource page drops the archive chrome and sample posts keep it", {
   const html = fs.readFileSync(path.join(out, "x", ID, "index.html"), "utf8");
   assert.match(html, /<body class="is-post is-multisource">/);
   assert.doesNotMatch(html, /id="meta"|id="summary"|class="lang-switch"|id="summary-en"|id="summary-zh"|<h2 id="meta-heading">Source<\/h2>/);
-  assert.doesNotMatch(html, /<video\b|<iframe\b|twimg\.com|image-1\.png|platform\.x\.com\/widgets\.js/);
+  assert.doesNotMatch(html, /<video\b|<iframe\b|twimg\.com|platform\.x\.com\/widgets\.js/);
   assert.match(html, /<h1 lang="zh-CN">授权测试站和阿里云官方接口，都向 AI 回了同一类钓鱼提示词<\/h1>/);
   assert.match(html, /<p class="ms-en-title" lang="en">In-scope bug bounty site tries to pwn your hackbot<\/p>/);
   assert.match(html, /<p class="ms-byline">@0xLogicrw · V2EX · James Kettle \(@albinowax\)<\/p>/);
@@ -121,14 +143,15 @@ test("the multisource page drops the archive chrome and sample posts keep it", {
   assert.doesNotMatch(description[1], /analysis proxy|client attestation|system prompt/);
   assert.match(html, /name="twitter:description" content="[^"]+"/);
   assert.doesNotMatch(html.match(/name="twitter:description" content="([^"]*)"/)[1], /analysis proxy|client attestation/);
-  assert.match(html, /property="og:image" content="https:\/\/yurkingw\.github\.io\/x-good-reads\/media\/x\/2127427949158670768\/original-redacted\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/yurkingw\.github\.io\/x-good-reads\/media\/x\/2127427949158670768\/image-1\.png"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/yurkingw\.github\.io\/x-good-reads\/media\/x\/2127427949158670768\/image-1\.png"/);
 
   const markers = [
     "logicrw-heading",
-    "/x-good-reads/media/x/2127427949158670768/v2ex-thread-redacted.jpg",
+    "/x-good-reads/media/x/2127427949158670768/v2ex-thread.jpg",
     'id="v2ex"',
     "original-heading",
-    "/x-good-reads/media/x/2127427949158670768/original-redacted.png",
+    "/x-good-reads/media/x/2127427949158670768/image-1.png",
     'id="sources"'
   ];
   let cursor = -1;
@@ -137,10 +160,11 @@ test("the multisource page drops the archive chrome and sample posts keep it", {
     assert.ok(at > cursor, marker);
     cursor = at;
   }
-  assert.match(html, /alt="Cropped V2EX thread screenshot\. Payload region omitted\."/);
-  assert.match(html, /alt="Post image\. Payload region omitted\."/);
-  assert.match(html, /V2EX 主题截图，来自 @0xLogicrw 原帖配图。敏感原文已裁切或遮盖。/);
-  assert.match(html, /Original post image, payload region omitted\. Full photo: link in Sources\./);
+  assert.match(html, /alt="Screenshot of the V2EX thread, from @0xLogicrw&#39;s post\."/);
+  assert.match(html, /alt="Original image from James Kettle&#39;s post\."/);
+  assert.match(html, /V2EX 主题截图，来自 @0xLogicrw 原帖配图。/);
+  assert.match(html, /<figcaption lang="zh-CN">James Kettle 原帖配图。<\/figcaption>/);
+  assert.doesNotMatch(html, /payload omitted|已遮盖|original-redacted|v2ex-thread-redacted|Full photo: link in Sources/);
   assert.match(html, /hackbot {2}claiming/);
   assert.match(html, /James Kettle · @albinowax · <time datetime="2026-11-30T15:42:03\.000Z">2026-11-30 15:42 UTC<\/time>/);
 
@@ -178,10 +202,31 @@ test("the multisource page drops the archive chrome and sample posts keep it", {
   const index = fs.readFileSync(path.join(out, "index.html"), "utf8");
   assert.match(index, /<body class="is-home">/);
   assert.doesNotMatch(index, /is-multisource/);
-  assert.equal(fs.existsSync(path.join(out, "media", "x", ID, "image-1.png")), false);
-  assert.equal(fs.existsSync(path.join(out, "media", "x", ID, "original-redacted.png")), true);
-  assert.equal(fs.existsSync(path.join(out, "media", "x", ID, "v2ex-thread-redacted.jpg")), true);
+  const builtPng = fs.readFileSync(path.join(out, "media", "x", ID, "image-1.png"));
+  const builtJpg = fs.readFileSync(path.join(out, "media", "x", ID, "v2ex-thread.jpg"));
+  assert.equal(sha256(builtPng), "7c28a90d100efdf97849d43d4443925805cc9294d08e53dc71dabac64f73e7ce");
+  assert.equal(sha256(builtJpg), "8d165cb14cd70a83dc81c6a8a67914e599db5500772b56940d3fe0b59ed46769");
+  assert.equal(fs.existsSync(path.join(out, "media", "x", ID, "original-redacted.png")), false);
+  assert.equal(fs.existsSync(path.join(out, "media", "x", ID, "v2ex-thread-redacted.jpg")), false);
 });
+
+function sha256(data) {
+  return createHash("sha256").update(data).digest("hex");
+}
+
+function workingTreeHas(name) {
+  const skip = new Set(["node_modules", ".git"]);
+  const pending = [root];
+  while (pending.length) {
+    const dir = pending.pop();
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (skip.has(entry.name)) continue;
+      if (entry.name === name) return true;
+      if (entry.isDirectory()) pending.push(path.join(dir, entry.name));
+    }
+  }
+  return false;
+}
 
 function jpegSize(data) {
   let i = 2;
