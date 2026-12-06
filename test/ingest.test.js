@@ -367,6 +367,63 @@ test("accepts summaries at the hard max, including hyphenated words and spaced C
   assert.equal(countChineseChars(saved.summary_zh), 500);
 });
 
+test("keeps inlined images and both source links for one combined page", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "xgr-two-articles-"));
+  const id = "2127418399672463751";
+  const cover = `/media/x/${id}/3_2126732631110991872.jpg`;
+  const second = `/media/x/${id}/3_2127797087861714944.jpg`;
+  const sources = [
+    { label: "Part 1 · Open on X", url: `https://x.com/ErwinWu000/status/${id}` },
+    { label: "Part 2 · Open on X", url: "https://x.com/ErwinWu000/status/2128133510900883789" }
+  ];
+  let called = false;
+  const result = await runIngest({
+    env: {
+      STATUS_ID: id,
+      TWEET_URL: sources[0].url,
+      TITLE: "How to Build a Multi-Agent Orchestrator from Scratch",
+      AUTHOR_NAME: "Erwin",
+      AUTHOR_HANDLE: "ErwinWu000",
+      CREATED_AT: "2026-11-30T15:04:06.000Z",
+      FULL_TEXT: `Part 1 card\n\n![cover](${cover})\n\nPart 2 card\n\n![cover](${second})`,
+      SUMMARY_EN: "Combined summary",
+      SUMMARY_ZH: "两篇合在一页",
+      IMAGES: JSON.stringify([cover, second]),
+      SOURCES: JSON.stringify(sources)
+    },
+    contentDir: dir,
+    fetchImpl: async () => {
+      called = true;
+      throw new Error("should not fetch");
+    }
+  });
+  assert.equal(called, false);
+  const saved = JSON.parse(fs.readFileSync(result.file, "utf8"));
+  assert.equal(saved.status_id, id);
+  assert.deepEqual(saved.images, [cover, second]);
+  assert.deepEqual(saved.videos, []);
+  assert.deepEqual(saved.sources, sources);
+  assert.match(saved.full_text, /Part 1 card/);
+  assert.match(saved.full_text, /Part 2 card/);
+  assert.doesNotMatch(JSON.stringify(saved), /twimg\.com/);
+});
+
+test("rejects a source list that is not JSON and writes nothing", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "xgr-bad-sources-"));
+  await assert.rejects(() => runIngest({
+    env: {
+      STATUS_ID: ID,
+      FULL_TEXT: "Body",
+      SOURCES: "https://x.com/ErwinWu000/status/2128133510900883789"
+    },
+    contentDir: dir,
+    fetchImpl: async () => {
+      throw new Error("should not fetch");
+    }
+  }), /SOURCES must be a JSON array/);
+  assert.equal(fs.readdirSync(dir).length, 0);
+});
+
 test("cli writes a file and a status id output", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "xgr-cli-"));
   const output = path.join(dir, "github-output.txt");
