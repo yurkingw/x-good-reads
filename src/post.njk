@@ -40,7 +40,7 @@ permalink: "/x/{{ pagination.items[0].status_id }}/"
         <dt>Links</dt>
         <dd>
           {% for item in post.sources %}
-          <a href="{{ item.url }}" rel="noreferrer noopener">{{ item.label }}</a>
+          <a href="{{ item.url }}" rel="noreferrer noopener">{% if " · Open on X" in item.label %}{{ item.label | replace(" · Open on X", "") }}<span class="keep-phrase"> · Open on X</span>{% elif "Open on X" in item.label %}{{ item.label | replace("Open on X", "") }}<span class="keep-phrase">Open on X</span>{% else %}{{ item.label }}{% endif %}</a>
           {% endfor %}
         </dd>
       </div>

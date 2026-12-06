@@ -140,8 +140,9 @@ test("the page uses Source, AI summary, then Original", { timeout: 120_000 }, ()
   assert.match(meta, /<dd class="author-handle">@albinowax<\/dd>/);
   assert.match(meta, /<time datetime="2026-11-30T15:42:03\.000Z">2026-11-30 15:42 UTC<\/time>/);
   assert.match(meta, /<a class="original-url" href="https:\/\/x\.com\/albinowax\/status\/2127427949158670768">Open on X<\/a>/);
-  const listed = [...meta.matchAll(/<a href="([^"]+)" rel="noreferrer noopener">([^<]+)<\/a>/g)];
-  assert.deepEqual(listed.map((item) => [item[2], item[1]]), links);
+  const listed = [...meta.matchAll(/<a href="([^"]+)" rel="noreferrer noopener">([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(listed.map((item) => [item[2].replace(/<[^>]+>/g, ""), item[1]]), links);
+  assert.match(meta, /<span class="keep-phrase"> · Open on X<\/span>/);
   assert.equal((html.match(/class="original-url"/g) || []).length, 1);
 
   assert.match(html, /data-lang="en"[^>]*aria-pressed="true"/);
