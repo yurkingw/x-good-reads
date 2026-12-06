@@ -72,14 +72,14 @@ test("both Erwin articles share one page and keep the original images", () => {
   assert.equal((raw.summary_zh.match(/^\s*-\s+\S/gm) || []).length <= 5, true);
 
   const order = [
-    "# How to Build a Multi-Agent Orchestrator from Scratch\n",
+    "### How to Build a Multi-Agent Orchestrator from Scratch\n",
     "Maybe you find T3, Orca, and Paseo useful",
     "teach you build your own productivity from scratch",
     cover,
     "CLI + Skill (e.g., Orca)",
     "| **Call Reliability** | High  | Medium  |",
     "| **Workflow Composition** | Weak  | Strong  |",
-    "# How to Build a Multi-Agent Orchestrator from Scratch (Part 2)",
+    "### How to Build a Multi-Agent Orchestrator from Scratch (Part 2)",
     "Part 1 just crossed 500K views!",
     "REAL PRODUCTION",
     `/media/x/${ID}/3_2127797087861714944.jpg`,
@@ -101,6 +101,9 @@ test("both Erwin articles share one page and keep the original images", () => {
     (_, open, src, close) => `${open}${prefix}${src}${close}`
   );
   assert.match(html, /<table>/);
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 0);
+  assert.equal((html.match(/<h2[\s>]/g) || []).length, 0);
+  assert.equal((html.match(/<h3[\s>]/g) || []).length, 14);
   assert.match(html, /Call Reliability/);
   assert.match(html, /CLI \+ Skill \(e\.g\., Orca\)/);
   assert.equal((html.match(/<img /g) || []).length, 14);
