@@ -217,55 +217,57 @@ test("static build matches the archive page contract", { timeout: 180_000 }, asy
   assert.match(postTemplate, /Post image/);
 
   const css = fs.readFileSync(path.join(root, "src", "css", "site.css"), "utf8");
-  assert.match(css, /--bg:\s*#ebe9e6/);
-  assert.match(css, /--surface:\s*#ffffff/);
-  assert.match(css, /--surface-raised:\s*#ffffff/);
-  assert.match(css, /--surface-soft:\s*#f0f0f1/);
-  assert.match(css, /--ink:\s*#0a0a0a/);
-  assert.match(css, /--ink-soft:\s*#2e2e2e/);
-  assert.match(css, /--muted:\s*#6b6b6b/);
-  assert.match(css, /--line:\s*#e2e0dc/);
-  assert.match(css, /--line-strong:\s*#c4c2be/);
-  assert.match(css, /--accent:\s*#2f5f9e/);
-  assert.match(css, /--accent-contrast:\s*#ffffff/);
-  assert.match(css, /--cta:\s*#0a0a0a/);
-  assert.match(css, /--cta-contrast:\s*#ffffff/);
-  assert.doesNotMatch(css, /--accent:\s*#(?:0a0a0a|f5f5f5)/i);
-  assert.match(css, /--hover-tint:\s*rgba\(0,0,0,0\.03\)/);
-  assert.match(css, /--bg:\s*#0a0b0c/);
-  assert.match(css, /--surface:\s*#141516/);
-  assert.match(css, /--surface-raised:\s*#1a1b1d/);
-  assert.match(css, /--surface-soft:\s*#1c1c1e/);
-  assert.match(css, /--ink:\s*#f2f2f2/);
-  assert.match(css, /--muted:\s*#9a9a9a/);
-  assert.match(css, /--line:\s*#2a2c2e/);
-  assert.match(css, /--line-strong:\s*#3a3c40/);
-  assert.match(css, /--hover-tint:\s*rgba\(255,255,255,0\.04\)/);
-  assert.match(css, /--cta:\s*#f2f2f2/);
-  assert.match(css, /--cta-contrast:\s*#0a0a0a/);
-  assert.match(css, /--accent:\s*#b54a4a/);
+  assert.match(css, /--ground:\s*#E8E6E5/);
+  assert.match(css, /--card:\s*#F8F7F6/);
+  assert.match(css, /--card-hover:\s*#F1EFEE/);
+  assert.match(css, /--ink:\s*#242221/);
+  assert.match(css, /--body:\s*#4A4846/);
+  assert.match(css, /--meta:\s*#5C5A58/);
+  assert.match(css, /--line:\s*#D3D1CF/);
+  assert.match(css, /--pill:\s*#D3D1CF/);
+  assert.match(css, /--pill-hover:\s*#C5C3C1/);
+  assert.match(css, /--cta:\s*#242221/);
+  assert.match(css, /--cta-contrast:\s*#F8F7F6/);
+  assert.doesNotMatch(css, /--accent\s*:/);
+  assert.match(css, /--ground:\s*#1E1C1B/);
+  assert.match(css, /--card:\s*#2B2928/);
+  assert.match(css, /--card-hover:\s*#242221/);
+  assert.match(css, /--ink:\s*#E8E6E5/);
+  assert.match(css, /--body:\s*#B8B6B4/);
+  assert.match(css, /--meta:\s*#9C9A98/);
+  assert.match(css, /--line:\s*rgba\(232, 230, 229, 0\.12\)/);
+  assert.match(css, /--pill:\s*#373533/);
+  assert.match(css, /--pill-hover:\s*#444240/);
+  assert.match(css, /--cta:\s*#E8E6E5/);
+  assert.match(css, /--cta-contrast:\s*#1E1C1B/);
   assert.match(css, /\[data-theme="night"\]/);
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /:root:not\(\[data-theme="day"\]\):not\(\[data-theme="night"\]\)/);
   assert.match(css, /--radius-sm:\s*10px/);
   assert.match(css, /--radius-md:\s*16px/);
-  assert.match(css, /--radius-lg:\s*22px/);
+  assert.match(css, /--radius-lg:\s*20px/);
   assert.match(css, /--radius-pill:\s*999px/);
-  assert.match(css, /--shadow-card:\s*0 1px 2px rgba\(0,0,0,\.04\), 0 12px 32px rgba\(0,0,0,\.08\)/);
+  assert.match(css, /--shadow-card:\s*0 1px 2px rgba\(36, 34, 33, 0\.04\), 0 10px 28px rgba\(36, 34, 33, 0\.06\)/);
+  assert.match(css, /--shadow-card:\s*0 0 0 1px rgba\(232, 230, 229, 0\.10\), 0 16px 40px rgba\(0, 0, 0, 0\.40\)/);
   assert.doesNotMatch(css, /--shadow-card:\s*none/);
   assert.doesNotMatch(css, /--shadow:\s*none/);
   assert.match(css, /--measure:\s*36rem/);
   assert.match(css, /--measure-index:\s*40rem/);
-  assert.match(css, /--t3-lh:\s*1\.65/);
-  assert.match(css, /--t4-lh:\s*1\.55/);
-  assert.match(css, /--t1-track:\s*-0\.03em/);
+  assert.match(css, /--t3-lh:\s*1\.5/);
+  assert.match(css, /--t4-lh:\s*1\.5/);
+  assert.match(css, /--t1-track:\s*-0\.02em/);
   assert.match(css, /--pad-x:\s*var\(--s-5\)/);
   assert.match(css, /--inset-row:\s*var\(--s-4\)/);
   assert.doesNotMatch(css, /--pad-x:\s*var\(--s-3\)/);
-  assert.match(css, /--font-ui:\s*"Inter", system-ui, -apple-system, "Segoe UI", "Helvetica Neue",\s*"PingFang SC", "Noto Sans SC", Arial, sans-serif/);
-  assert.match(css, /font-family:\s*"Inter"/);
+  assert.match(css, /--font-serif:\s*"Cormorant Garamond", Georgia, "Times New Roman", serif/);
+  assert.match(css, /--font-sans:\s*"Plus Jakarta Sans", "Noto Sans SC", "PingFang SC", ui-sans-serif, sans-serif/);
+  assert.match(css, /font-family:\s*"Cormorant Garamond"/);
+  assert.match(css, /font-family:\s*"Plus Jakarta Sans"/);
+  assert.doesNotMatch(css, /font-family:\s*"Inter"/);
   assert.doesNotMatch(css, /#f4f1ea|#fbfaf7|#0c5c3a|#e8f2ec|#1a1714/);
-  assert.doesNotMatch(css, /--font-en-serif|Iowan Old Style|Georgia|Palatino/);
+  assert.doesNotMatch(css, /#2f5f9e|#b54a4a|#efe6da|#f8f4ed|#1a1613|#82807e|#8c8a88|#b2b0af|#6b6967/i);
+  assert.doesNotMatch(css, /backdrop-filter/);
+  assert.doesNotMatch(css, /--font-en-serif|Iowan Old Style|Palatino/);
   assert.doesNotMatch(css, /(?<![\w-])border-radius:\s*1[2-9]px/);
   assert.match(css, /\.seg button \{[^}]*border-radius:\s*var\(--radius-pill\)/);
   assert.doesNotMatch(css, /\.seg button \{[^}]*border-radius:\s*0/);
@@ -314,7 +316,7 @@ function themeTokens(page) {
   return page.evaluate(() => {
     const style = getComputedStyle(document.documentElement);
     return Object.fromEntries(
-      ["--bg", "--surface", "--muted", "--line", "--hover-tint", "--ink"].map((key) => [key, style.getPropertyValue(key).trim()])
+      ["--ground", "--card", "--body", "--meta", "--line", "--cta", "--ink"].map((key) => [key, style.getPropertyValue(key).trim()])
     );
   });
 }
@@ -426,12 +428,13 @@ async function assertCraftOptics(page, homeUrl, postUrl) {
 
   const narrow = await read();
   assert.equal(narrow.root, 16);
-  assert.equal(narrow.summary, 14);
-  assert.equal(narrow.original, 15);
-  assert.ok(narrow.original - narrow.summary >= 1);
-  assert.notEqual(narrow.summaryWeight, narrow.originalWeight);
-  assert.notEqual(narrow.summaryLh, narrow.originalLh);
-  assert.equal(narrow.h1, 26);
+  assert.equal(narrow.summary, 16);
+  assert.equal(narrow.original, 16);
+  assert.equal(narrow.summaryWeight, "400");
+  assert.equal(narrow.originalWeight, "400");
+  assert.equal(narrow.summaryLh, "24px");
+  assert.equal(narrow.originalLh, "24px");
+  assert.equal(narrow.h1, 28);
   assert.ok(narrow.h1 - narrow.original >= 10);
   assert.ok(Math.abs(narrow.top - 48) <= 1, `top ${narrow.top}`);
   assertThemeFit(await readThemeFit(page));
@@ -479,14 +482,14 @@ async function assertCraftOptics(page, homeUrl, postUrl) {
   assert.equal(forced.wrapped, true, JSON.stringify(forced));
   assert.ok(forced.fit.top > 48 && forced.fit.top <= 96, `wrapped top ${forced.fit.top}`);
   assertThemeFit(forced.fit);
-  assert.equal(narrow.segHeight, "24px");
-  // Default pressed pill is Auto. Light appearance paints that pill black.
-  assert.equal(narrow.segBg, "rgb(0, 0, 0)");
-  assert.equal(narrow.segColor, "rgb(255, 255, 255)");
+  assert.equal(narrow.segHeight, "28px");
+  // Default pressed pill is Auto. Light appearance uses the day CTA pair.
+  assert.equal(narrow.segBg, "rgb(36, 34, 33)");
+  assert.equal(narrow.segColor, "rgb(248, 247, 246)");
   assert.equal(narrow.segRadius, "999px");
   assert.equal(narrow.segWeight, "600");
-  assert.equal(narrow.segBorder, "1px");
-  assert.equal(narrow.segFont, "11px");
+  assert.equal(narrow.segBorder, "0px");
+  assert.equal(narrow.segFont, "13px");
   assert.equal(narrow.hit, "44px");
   assert.equal(narrow.metaTop, 12);
   assert.equal(narrow.summaryPad, 24);
@@ -510,9 +513,9 @@ async function assertCraftOptics(page, homeUrl, postUrl) {
   await page.setViewportSize({ width: 1280, height: 900 });
   const wide = await read();
   assert.equal(wide.root, 16);
-  assert.equal(wide.summary, 14);
+  assert.equal(wide.summary, 16);
   assert.equal(wide.original, 16);
-  assert.equal(wide.h1, 30);
+  assert.equal(wide.h1, 40);
   assert.ok(wide.h1 - wide.original >= 10);
   assert.ok(Math.abs(wide.top - 48) <= 1, `wide top ${wide.top}`);
   const wideRow = await page.evaluate(() => {
@@ -551,10 +554,10 @@ async function assertCraftOptics(page, homeUrl, postUrl) {
       edges: { top: left(".top-inner"), h1: left("h1"), title: left(".index-title") }
     };
   });
-  assert.equal(home.h1, 22);
-  assert.equal(home.title, 16);
-  assert.equal(home.titleWeight, "600");
-  assert.equal(home.byline, 11);
+  assert.equal(home.h1, 24);
+  assert.equal(home.title, 20);
+  assert.equal(home.titleWeight, "500");
+  assert.equal(home.byline, 13);
   assert.notEqual(home.bylineColor, home.titleColor);
   assert.equal(home.list, "none");
   assert.equal(home.pad, 16);
@@ -565,10 +568,10 @@ async function assertCraftOptics(page, homeUrl, postUrl) {
   await indexLink.hover();
   await page.waitForFunction(() => {
     const node = document.querySelector(".index a");
-    return getComputedStyle(node).backgroundColor === "rgba(0, 0, 0, 0.03)";
+    return getComputedStyle(node).backgroundColor === "rgb(241, 239, 238)";
   });
   const hover = await indexLink.evaluate((node) => getComputedStyle(node).backgroundColor);
-  assert.equal(hover, "rgba(0, 0, 0, 0.03)");
+  assert.equal(hover, "rgb(241, 239, 238)");
 
   await page.setViewportSize({ width: 375, height: 812 });
   const homeNarrow = await readThemeFit(page);
@@ -751,8 +754,8 @@ async function assertTopControl(page) {
 async function assertEnViewportMatrix(page, homeUrl, postUrl) {
   const rows = [];
   const expectedPressed = {
-    day: { background: "rgb(47, 95, 158)", color: "rgb(255, 255, 255)" },
-    night: { background: "rgb(181, 74, 74)", color: "rgb(255, 255, 255)" }
+    day: { background: "rgb(36, 34, 33)", color: "rgb(248, 247, 246)" },
+    night: { background: "rgb(232, 230, 229)", color: "rgb(30, 28, 27)" }
   };
   for (const target of [
     { name: "post", url: postUrl },
@@ -785,8 +788,8 @@ async function assertEnViewportMatrix(page, homeUrl, postUrl) {
         }
         await page.waitForFunction((mode) => {
           const expected = mode === "day"
-            ? ["rgb(47, 95, 158)", "rgb(255, 255, 255)"]
-            : ["rgb(181, 74, 74)", "rgb(255, 255, 255)"];
+            ? ["rgb(36, 34, 33)", "rgb(248, 247, 246)"]
+            : ["rgb(232, 230, 229)", "rgb(30, 28, 27)"];
           const style = getComputedStyle(document.querySelector(`[data-theme-set="${mode}"]`));
           return style.backgroundColor === expected[0] && style.color === expected[1];
         }, theme);
@@ -860,9 +863,9 @@ async function assertToggleInChrome(sampleId) {
         originalWeight: original.fontWeight
       };
     });
-    assert.ok(zhType.original - zhType.summary >= 1);
-    assert.equal(zhType.summary, 14);
-    assert.notEqual(zhType.summaryWeight, zhType.originalWeight);
+    assert.equal(zhType.summary, 16);
+    assert.equal(zhType.original, 16);
+    assert.equal(zhType.summaryWeight, zhType.originalWeight);
     await page.locator('button[data-lang="en"]').click();
     assert.equal(await page.locator('button[data-lang="en"]').getAttribute("aria-pressed"), "true");
     assert.equal(await display(".is-en"), "block");
@@ -878,7 +881,7 @@ async function assertToggleInChrome(sampleId) {
     assert.equal(await page.locator('[data-theme-set="system"]').getAttribute("aria-pressed"), "true");
     assert.equal(await page.locator('[data-theme-set="day"]').getAttribute("aria-pressed"), "false");
     assert.equal(await page.locator('[data-theme-set="night"]').getAttribute("aria-pressed"), "false");
-    await expectBackground(page, "rgb(10, 11, 12)");
+    await expectBackground(page, "rgb(30, 28, 27)");
 
     await page.locator('[data-theme-set="day"]').click();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "day");
@@ -886,55 +889,57 @@ async function assertToggleInChrome(sampleId) {
     assert.equal(await page.evaluate(() => localStorage.getItem("ygh-theme")), "day");
     await page.waitForFunction(() => {
       const style = getComputedStyle(document.querySelector('[data-theme-set="day"]'));
-      return style.backgroundColor === "rgb(47, 95, 158)" && style.color === "rgb(255, 255, 255)";
+      return style.backgroundColor === "rgb(36, 34, 33)" && style.color === "rgb(248, 247, 246)";
     });
     const dayPressed = await page.locator('[data-theme-set="day"]').evaluate((node) => {
       const style = getComputedStyle(node);
       return { background: style.backgroundColor, color: style.color, radius: style.borderRadius };
     });
     assert.deepEqual(dayPressed, {
-      background: "rgb(47, 95, 158)",
-      color: "rgb(255, 255, 255)",
+      background: "rgb(36, 34, 33)",
+      color: "rgb(248, 247, 246)",
       radius: "999px"
     });
-    await expectBackground(page, "rgb(235, 233, 230)");
+    await expectBackground(page, "rgb(232, 230, 229)");
     assert.deepEqual(await themeTokens(page), {
-      "--bg": "#ebe9e6",
-      "--surface": "#ffffff",
-      "--muted": "#6b6b6b",
-      "--line": "#e2e0dc",
-      "--hover-tint": "rgba(0,0,0,0.03)",
-      "--ink": "#0a0a0a"
+      "--ground": "#E8E6E5",
+      "--card": "#F8F7F6",
+      "--body": "#4A4846",
+      "--meta": "#5C5A58",
+      "--line": "#D3D1CF",
+      "--cta": "#242221",
+      "--ink": "#242221"
     });
     await page.reload();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "day");
     assert.equal(await page.locator('[data-theme-set="day"]').getAttribute("aria-pressed"), "true");
-    await expectBackground(page, "rgb(235, 233, 230)");
+    await expectBackground(page, "rgb(232, 230, 229)");
 
     await page.locator('[data-theme-set="night"]').click();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "night");
     assert.equal(await page.evaluate(() => localStorage.getItem("ygh-theme")), "night");
     await page.waitForFunction(() => {
       const style = getComputedStyle(document.querySelector('[data-theme-set="night"]'));
-      return style.backgroundColor === "rgb(181, 74, 74)" && style.color === "rgb(255, 255, 255)";
+      return style.backgroundColor === "rgb(232, 230, 229)" && style.color === "rgb(30, 28, 27)";
     });
     const nightPressed = await page.locator('[data-theme-set="night"]').evaluate((node) => {
       const style = getComputedStyle(node);
       return { background: style.backgroundColor, color: style.color, radius: style.borderRadius };
     });
     assert.deepEqual(nightPressed, {
-      background: "rgb(181, 74, 74)",
-      color: "rgb(255, 255, 255)",
+      background: "rgb(232, 230, 229)",
+      color: "rgb(30, 28, 27)",
       radius: "999px"
     });
-    await expectBackground(page, "rgb(10, 11, 12)");
+    await expectBackground(page, "rgb(30, 28, 27)");
     assert.deepEqual(await themeTokens(page), {
-      "--bg": "#0a0b0c",
-      "--surface": "#141516",
-      "--muted": "#9a9a9a",
-      "--line": "#2a2c2e",
-      "--hover-tint": "rgba(255,255,255,0.04)",
-      "--ink": "#f2f2f2"
+      "--ground": "#1E1C1B",
+      "--card": "#2B2928",
+      "--body": "#B8B6B4",
+      "--meta": "#9C9A98",
+      "--line": "rgba(232, 230, 229, 0.12)",
+      "--cta": "#E8E6E5",
+      "--ink": "#E8E6E5"
     });
     await page.reload();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "night");
@@ -945,7 +950,7 @@ async function assertToggleInChrome(sampleId) {
     assert.equal(await page.evaluate(() => localStorage.getItem("ygh-theme")), "system");
     assert.equal(await page.locator('[data-theme-set="system"]').getAttribute("aria-pressed"), "true");
     await page.emulateMedia({ colorScheme: "light" });
-    await expectBackground(page, "rgb(235, 233, 230)");
+    await expectBackground(page, "rgb(232, 230, 229)");
 
     await page.evaluate(() => {
       localStorage.removeItem("ygh-theme");
