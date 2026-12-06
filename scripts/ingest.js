@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { buildStoredPost, safeHttpUrl } from "../src/lib/posts.js";
+import { buildStoredPost, mediaReference, safeHttpUrl } from "../src/lib/posts.js";
 
 export class IngestError extends Error {
   constructor(message) {
@@ -357,6 +357,39 @@ export function assertSummaryLimits(summaryEn, summaryZh) {
   }
 }
 
+function optionalJsonArray(value, label) {
+  const text = String(value ?? "").trim();
+  if (!text) return [];
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new IngestError(`${label} must be a JSON array. Stopped without writing a content file.`);
+  }
+  if (!Array.isArray(parsed)) {
+    throw new IngestError(`${label} must be a JSON array. Stopped without writing a content file.`);
+  }
+  return parsed;
+}
+
+// Site paths the caller already saved. Kept even when full_text inlines them,
+// so the share image can follow this order. Two articles on one page pass
+// SOURCES the same way. Neither input is required for a single-post ingest.
+function listedImagePaths(value, statusId) {
+  const images = [];
+  for (const item of optionalJsonArray(value, "IMAGES")) {
+    let href = "";
+    try {
+      href = mediaReference(typeof item === "string" ? item : item?.url, statusId);
+    } catch (error) {
+      throw new IngestError(`${error.message} Stopped without writing a content file.`);
+    }
+    if (!href || images.includes(href)) continue;
+    images.push(href);
+  }
+  return images;
+}
+
 function failureMessage(errors) {
   const lines = [
     "Could not fetch the original text. Stopped without writing a content file.",
@@ -384,6 +417,8 @@ export async function runIngest({ env, contentDir, fetchImpl, mediaDir, download
   }
 
   const tweetUrl = safeHttpUrl(env.TWEET_URL);
+  const listedImages = listedImagePaths(env.IMAGES, status_id);
+  const sourceInput = optionalJsonArray(env.SOURCES, "SOURCES");
   let hosted = { images: [], videos: [] };
   if (fetched?.media?.length) {
     const mediaRoot = mediaDir ? path.resolve(mediaDir) : path.join(process.cwd(), "media", "x");
@@ -407,10 +442,15 @@ export async function runIngest({ env, contentDir, fetchImpl, mediaDir, download
       summary_zh: summaryZh,
       images: hosted.images,
       videos: hosted.videos,
+      sources: sourceInput,
       full_text: fullText
     });
   } catch (error) {
     throw new IngestError(error.message);
+  }
+  if (listedImages.length) stored.images = listedImages;
+  if (sourceInput.length && (stored.sources || []).length !== sourceInput.length) {
+    throw new IngestError("SOURCES contained an entry that could not be stored. Stopped without writing a content file.");
   }
 
   const root = path.resolve(contentDir);
