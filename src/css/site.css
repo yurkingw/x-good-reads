@@ -564,10 +564,14 @@ main {
 }
 
 .meta .source-links a {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
   max-width: 100%;
   min-height: 44px;
+  padding-block: var(--s-2);
+}
+
+.keep-phrase {
+  white-space: nowrap;
 }
 
 .original-url {
@@ -588,6 +592,7 @@ main {
   line-height: 1;
   text-decoration: none;
   text-underline-offset: 2px;
+  white-space: nowrap;
 }
 
 .original-url:hover,
@@ -899,6 +904,21 @@ main {
   main,
   .notice {
     padding-inline-end: calc(var(--s-3) + 46px + 2px + var(--s-1) + var(--s-1) + env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 375px) {
+  .index-lead {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .index a.read-cta {
+    align-self: flex-start;
+    margin-top: 0;
+    margin-bottom: var(--s-4);
+    margin-left: var(--inset-row);
+    margin-right: var(--inset-row);
   }
 }
 
