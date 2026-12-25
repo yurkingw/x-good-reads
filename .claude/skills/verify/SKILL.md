@@ -29,7 +29,7 @@ npm ci
 npm test
 ```
 
-通过：退出码 0；输出含 `# fail 0`。当前 `main` 基线为 55 项全部通过。若本机没有 `/usr/bin/google-chrome`、`/usr/bin/chromium` 或 `/usr/bin/chromium-browser`，`test/build.test.js` 会打印 `EN_UI_RUNTIME {"status":"skipped"...}`，其余断言仍须通过。有 Chrome 时须看到 `"status":"ran"`，且 1280×800 与 375×812 的 `maxOver` 为 0。
+通过：退出码 0 且测试汇总为 0 失败（TAP 报 `# fail 0`，spec reporter 报 `fail 0`）。当前 `main` 基线为 55 项全部通过。若本机没有 `/usr/bin/google-chrome`、`/usr/bin/chromium` 或 `/usr/bin/chromium-browser`，`test/build.test.js` 会打印 `EN_UI_RUNTIME {"status":"skipped"...}`，其余断言仍须通过。有 Chrome 时须看到 `"status":"ran"`，且 1280×800 与 375×812 的 `maxOver <= 1`（与 `test/build.test.js` 的亚像素容差一致）。
 
 ```bash
 npm run build
@@ -102,37 +102,41 @@ console.log("artifact routes and share images ok", files.length);
 
 通过：退出码 0，并打印 `artifact routes and share images ok`。
 
-确认内容里的站内媒体路径在磁盘与 `_site/media/` 中都存在：
+确认 `.json` 与 `.md` 帖子里的站内媒体路径在磁盘与 `_site/media/` 中都存在。用 `loadPosts()` 读取 `images`、`videos[].src` / `videos[].poster`，并扫描 `full_text`、`summary_en`、`summary_zh` 中的 `/media/x/<status_id>/<file>`：
 
 ```bash
-node --input-type=module -e '
+node --input-type=module <<'EOF'
 import fs from "node:fs";
 import path from "node:path";
+import { loadPosts } from "./src/lib/posts.js";
 
-const dir = "content/x";
-const names = fs.readdirSync(dir).filter((name) => name.endsWith(".json") || name.endsWith(".md"));
+const posts = loadPosts();
 const missing = [];
+const seen = new Set();
+const embedded = /\/media\/x\/[0-9]+\/[^\s"')<>]+/g;
 
 function check(sitePath) {
-  if (!sitePath.startsWith("/media/")) return;
-  const rel = sitePath.replace(/^\//, "");
+  const text = String(sitePath || "").trim();
+  if (!text.startsWith("/media/")) return;
+  if (seen.has(text)) return;
+  seen.add(text);
+  const rel = text.replace(/^\//, "");
   if (!fs.existsSync(rel)) missing.push(rel);
   const built = path.join("_site", rel);
   if (!fs.existsSync(built)) missing.push(built);
 }
 
-for (const name of names) {
-  const file = path.join(dir, name);
-  if (name.endsWith(".json")) {
-    const post = JSON.parse(fs.readFileSync(file, "utf8"));
-    for (const image of post.images || []) check(String(image));
-    for (const video of post.videos || []) {
-      if (typeof video === "string") check(video);
-      else {
-        if (video?.src) check(String(video.src));
-        if (video?.poster) check(String(video.poster));
-      }
+for (const post of posts) {
+  for (const image of post.images || []) check(image);
+  for (const video of post.videos || []) {
+    if (typeof video === "string") check(video);
+    else {
+      if (video?.src) check(video.src);
+      if (video?.poster) check(video.poster);
     }
+  }
+  for (const field of [post.full_text, post.summary_en, post.summary_zh, post.summary]) {
+    for (const match of String(field || "").matchAll(embedded)) check(match[0]);
   }
 }
 
@@ -140,8 +144,8 @@ if (missing.length) {
   console.error(missing.join("\n"));
   process.exit(1);
 }
-console.log("hosted media paths ok", names.length);
-'
+console.log("hosted media paths ok", posts.length, seen.size);
+EOF
 ```
 
 通过：退出码 0，并打印 `hosted media paths ok`。官方广播 URL（`https://x.com/i/broadcasts/<id>`）不是站内文件，本步跳过。
@@ -219,10 +223,10 @@ console.log("secret pattern scan ok");
 
 通过：退出码 0，并打印 `secret pattern scan ok`。`git grep` 无匹配时退出码为 1，上面的脚本把它当成通过。
 
-检查构建 HTML 不含未转义的 `javascript:` URL，也不含 `twimg.com`：
+检查构建 HTML 的 `href` / `src` / `action` / `poster` 属性不含 `javascript:` 或 `data:text/html` URL，也不含 `twimg.com`。正文里普通提到 `javascript:` 的存档文字不算失败：
 
 ```bash
-node --input-type=module -e '
+node --input-type=module <<'EOF'
 import fs from "node:fs";
 import path from "node:path";
 
@@ -235,19 +239,19 @@ function walk(dir, out = []) {
   return out;
 }
 
+const unsafeAttr = /(?:href|src|action|poster)\s*=\s*["']\s*(?:javascript:|data:text\/html)/i;
 const hits = [];
 for (const file of walk("_site")) {
   const html = fs.readFileSync(file, "utf8");
-  if (/javascript:/i.test(html)) hits.push(file + " javascript:");
+  if (unsafeAttr.test(html)) hits.push(file + " unsafe attribute URL");
   if (/twimg\.com/i.test(html)) hits.push(file + " twimg.com");
-  if (/data:text\/html/i.test(html)) hits.push(file + " data:text/html");
 }
 if (hits.length) {
   console.error(hits.join("\n"));
   process.exit(1);
 }
 console.log("built html hygiene ok");
-'
+EOF
 ```
 
 通过：退出码 0，并打印 `built html hygiene ok`。
