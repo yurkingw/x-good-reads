@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080" role="img" aria-labelledby="title description">
+<title id="title">72.07% on CIFAR-100 in 1.62 MB</title>
+<desc id="description">The no-import classifier scores between ResNet-20 (69.06%) and ResNet-164 (75.67%) on the official test set. Rows are sorted by test accuracy. Heuristic sizes count all files needed for inference. Network sizes estimate the FP32 weights alone. Each network row links to its paper.</desc>
+<rect width="1800" height="1080" fill="#FCFBF7"/>
+<style>text {font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; font-variant-numeric: tabular-nums} .label {stroke:#FCFBF7;stroke-linejoin:round;stroke-width:7px;paint-order:stroke}</style>
+<text x="72" y="56" font-size="24" font-weight="650" fill="#45616D" text-anchor="start" >CIFAR-100   /   100 CLASSES   /   10,000 TEST IMAGES</text>
+<text x="68" y="158" font-size="84" font-weight="650" fill="#142F3A" text-anchor="start" >72.07% on CIFAR-100 in 1.62 MB</text>
+<text x="72" y="218" font-size="33" font-weight="400" fill="#142F3A" text-anchor="start" >The no-import classifier scores between ResNet-20 (69.06%) and ResNet-164 (75.67%) on the official test set.</text>
+<path d="M72 272 L112 272" fill="none" stroke="#006D55" stroke-width="13"/>
+<text x="126" y="281" font-size="28" font-weight="600" fill="#006D55" text-anchor="start" >Heuristics without imports or kernel ridge regression</text>
+<path d="M940 272 L980 272" fill="none" stroke="#A23D22" stroke-width="13"/>
+<text x="994" y="281" font-size="28" font-weight="600" fill="#A23D22" text-anchor="start" >Published neural networks</text>
+<text x="72" y="344" font-size="24" font-weight="550" fill="#45616D" text-anchor="start" >Classifier</text>
+<text x="395" y="344" font-size="24" font-weight="550" fill="#45616D" text-anchor="start" >Runtime or recipe</text>
+<text x="730" y="344" font-size="24" font-weight="550" fill="#45616D" text-anchor="start" >Test accuracy</text>
+<text x="1240" y="344" font-size="24" font-weight="550" fill="#45616D" text-anchor="end" >Validation</text>
+<text x="1490" y="344" font-size="24" font-weight="550" fill="#45616D" text-anchor="end" >Test model files</text>
+<text x="1728" y="344" font-size="24" font-weight="550" fill="#45616D" text-anchor="end" >FP32 weights</text>
+<path d="M72 362 L1728 362" fill="none" stroke="#D4DDDA" stroke-width="2"/>
+<a href="https://arxiv.org/pdf/2010.01412#page=6">
+<path d="M730 391 L955 391" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 391 L931.825 391" fill="none" stroke="#A23D22" stroke-width="13"/>
+<text x="72" y="399" font-size="25" font-weight="550" fill="#A23D22" text-anchor="start" >PyramidNet + ShakeDrop</text>
+<text x="395" y="399" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >AutoAugment + SAM</text>
+<text x="1080" y="399" font-size="27" font-weight="650" fill="#A23D22" text-anchor="end" >89.7%</text>
+<text x="1240" y="399" font-size="25" font-weight="400" fill="#45616D" text-anchor="end" >—</text>
+<text x="1728" y="399" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >≈ 105 MB</text>
+</a>
+<a href="https://arxiv.org/pdf/2010.01412#page=6">
+<path d="M730 435 L955 435" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 435 L926.2 435" fill="none" stroke="#A23D22" stroke-width="13"/>
+<text x="72" y="443" font-size="25" font-weight="550" fill="#A23D22" text-anchor="start" >Wide ResNet-28-10</text>
+<text x="395" y="443" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >AutoAugment + SAM</text>
+<text x="1080" y="443" font-size="27" font-weight="650" fill="#A23D22" text-anchor="end" >87.2%</text>
+<text x="1240" y="443" font-size="25" font-weight="400" fill="#45616D" text-anchor="end" >—</text>
+<text x="1728" y="443" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >≈ 145 MB</text>
+</a>
+<a href="https://arxiv.org/pdf/1605.07146#page=10">
+<path d="M730 479 L955 479" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 479 L912.5875000000001 479" fill="none" stroke="#A23D22" stroke-width="13"/>
+<text x="72" y="487" font-size="25" font-weight="550" fill="#A23D22" text-anchor="start" >Wide ResNet-28-10</text>
+<text x="395" y="487" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Dropout</text>
+<text x="1080" y="487" font-size="27" font-weight="650" fill="#A23D22" text-anchor="end" >81.15%</text>
+<text x="1240" y="487" font-size="25" font-weight="400" fill="#45616D" text-anchor="end" >—</text>
+<text x="1728" y="487" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >≈ 146 MB</text>
+</a>
+<path d="M730 523 L955 523" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 523 L909.235 523" fill="none" stroke="#006D55" stroke-width="13"/>
+<text x="72" y="531" font-size="25" font-weight="550" fill="#006D55" text-anchor="start" >Stored training photos</text>
+<text x="395" y="531" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Native</text>
+<text x="1080" y="531" font-size="27" font-weight="650" fill="#006D55" text-anchor="end" >79.66%</text>
+<text x="1240" y="531" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >79.32%</text>
+<text x="1490" y="531" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >79,925,292 B</text>
+<a href="https://arxiv.org/pdf/1603.05027#page=10">
+<path d="M730 567 L955 567" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 567 L900.2575 567" fill="none" stroke="#A23D22" stroke-width="13"/>
+<text x="72" y="575" font-size="25" font-weight="550" fill="#A23D22" text-anchor="start" >ResNet-164</text>
+<text x="395" y="575" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Pre-activation</text>
+<text x="1080" y="575" font-size="27" font-weight="650" fill="#A23D22" text-anchor="end" >75.67%</text>
+<text x="1240" y="575" font-size="25" font-weight="400" fill="#45616D" text-anchor="end" >—</text>
+<text x="1728" y="575" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >≈ 6.91 MB</text>
+</a>
+<rect x="56" y="590" width="1688" height="43" rx="5" fill="#E3F0E9"/>
+<path d="M730 611 L955 611" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 611 L892.1575 611" fill="none" stroke="#006D55" stroke-width="13"/>
+<text x="72" y="619" font-size="25" font-weight="700" fill="#006D55" text-anchor="start" >Learned rules</text>
+<text x="395" y="619" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Native</text>
+<text x="1080" y="619" font-size="27" font-weight="650" fill="#006D55" text-anchor="end" >72.07%</text>
+<text x="1240" y="619" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >72.02%</text>
+<text x="1490" y="619" font-size="25" font-weight="650" fill="#142F3A" text-anchor="end" >1,624,148 B</text>
+<a href="https://arxiv.org/pdf/1910.10699#page=6">
+<path d="M730 655 L955 655" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 655 L885.385 655" fill="none" stroke="#A23D22" stroke-width="13"/>
+<text x="72" y="663" font-size="25" font-weight="550" fill="#A23D22" text-anchor="start" >ResNet-20</text>
+<text x="395" y="663" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Tian et al., 2020</text>
+<text x="1080" y="663" font-size="27" font-weight="650" fill="#A23D22" text-anchor="end" >69.06%</text>
+<text x="1240" y="663" font-size="25" font-weight="400" fill="#45616D" text-anchor="end" >—</text>
+<text x="1728" y="663" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >≈ 1.11 MB</text>
+</a>
+<path d="M730 699 L955 699" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 699 L858.16 699" fill="none" stroke="#006D55" stroke-width="13"/>
+<text x="72" y="707" font-size="25" font-weight="550" fill="#006D55" text-anchor="start" >1,024 rule pairs</text>
+<text x="395" y="707" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Native</text>
+<text x="1080" y="707" font-size="27" font-weight="650" fill="#006D55" text-anchor="end" >56.96%</text>
+<text x="1240" y="707" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >54.44%</text>
+<text x="1490" y="707" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >69,240 B</text>
+<path d="M730 743 L955 743" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 743 L842.7025 743" fill="none" stroke="#006D55" stroke-width="13"/>
+<text x="72" y="751" font-size="25" font-weight="550" fill="#006D55" text-anchor="start" >256 rule pairs</text>
+<text x="395" y="751" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Native</text>
+<text x="1080" y="751" font-size="27" font-weight="650" fill="#006D55" text-anchor="end" >50.09%</text>
+<text x="1240" y="751" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >48.12%</text>
+<text x="1490" y="751" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >21,192 B</text>
+<path d="M730 787 L955 787" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 787 L827.8075 787" fill="none" stroke="#006D55" stroke-width="13"/>
+<text x="72" y="795" font-size="25" font-weight="550" fill="#006D55" text-anchor="start" >Co-occurring patterns</text>
+<text x="395" y="795" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Python</text>
+<text x="1080" y="795" font-size="27" font-weight="650" fill="#006D55" text-anchor="end" >43.47%</text>
+<text x="1240" y="795" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >42.24%</text>
+<text x="1490" y="795" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >16,380 B</text>
+<path d="M730 831 L955 831" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 831 L801.9775 831" fill="none" stroke="#006D55" stroke-width="13"/>
+<text x="72" y="839" font-size="25" font-weight="550" fill="#006D55" text-anchor="start" >167 patch rules</text>
+<text x="395" y="839" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Python</text>
+<text x="1080" y="839" font-size="27" font-weight="650" fill="#006D55" text-anchor="end" >31.99%</text>
+<text x="1240" y="839" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >31.36%</text>
+<text x="1490" y="839" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >4,079 B</text>
+<path d="M730 875 L955 875" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 875 L779.1625 875" fill="none" stroke="#006D55" stroke-width="13"/>
+<text x="72" y="883" font-size="25" font-weight="550" fill="#006D55" text-anchor="start" >42 patch rules</text>
+<text x="395" y="883" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Wasm</text>
+<text x="1080" y="883" font-size="27" font-weight="650" fill="#006D55" text-anchor="end" >21.85%</text>
+<text x="1240" y="883" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >21.88%</text>
+<text x="1490" y="883" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >1,696 B</text>
+<path d="M730 919 L955 919" fill="none" stroke="#E6E9E5" stroke-width="13"/>
+<path d="M730 919 L756.775 919" fill="none" stroke="#006D55" stroke-width="13"/>
+<text x="72" y="927" font-size="25" font-weight="550" fill="#006D55" text-anchor="start" >17 rules</text>
+<text x="395" y="927" font-size="24" font-weight="400" fill="#45616D" text-anchor="start" >Python</text>
+<text x="1080" y="927" font-size="27" font-weight="650" fill="#006D55" text-anchor="end" >11.90%</text>
+<text x="1240" y="927" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >12.30%</text>
+<text x="1490" y="927" font-size="25" font-weight="400" fill="#142F3A" text-anchor="end" >758 B</text>
+<path d="M72 959 L1728 959" fill="none" stroke="#D4DDDA" stroke-width="2"/>
+<text x="72" y="994" font-size="22" font-weight="400" fill="#142F3A" text-anchor="start" >Heuristic files include code, learned state and any reference photos. OS and runtime excluded. Neural net sizes estimate FP32 weights only.</text>
+<text x="72" y="1027" font-size="22" font-weight="400" fill="#45616D" text-anchor="start" >Validation uses a 5,000-image tuning split. Only the photo model changes size for validation (71,921,900 B).</text>
+<text x="72" y="1061" font-size="20" font-weight="400" fill="#45616D" text-anchor="start" >A dash means no published score on this validation split. Sources are linked in the SVG.</text>
+<text x="1728" y="1061" font-size="19" font-weight="550" fill="#45616D" text-anchor="end" >github.com/Trinkle23897/beating-neural-nets</text>
+</svg>
